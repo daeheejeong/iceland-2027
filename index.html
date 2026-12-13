@@ -591,8 +591,9 @@ function selectDay(k,dir){
 $('#chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;selectDay(b.dataset.k,0)});
 /* 상세 목록 좌우 스와이프: 왼쪽으로 밀면 다음 날, 오른쪽이면 이전 날(첫날에서 오른쪽은 전체). 전체에서 왼쪽으로 밀면 손가락 아래 날짜로 */
 (()=>{const el=$('#days');let sx=0,sy=0,st=0,mode='',dx=0,startDay=null,swiped=false;
- const order=()=>['prep','all',...dayKeys(),'cost'];
+ const order=()=>['prep','cost','all',...dayKeys()];
  el.addEventListener('touchstart',e=>{if(e.touches.length!==1){mode='x-';return}const t=e.touches[0];sx=t.clientX;sy=t.clientY;st=Date.now();mode='';dx=0;
+  for(let n=e.target;n&&n!==el;n=n.parentElement){if(n.scrollWidth>n.clientWidth+2&&/auto|scroll/.test(getComputedStyle(n).overflowX)){mode='x-';return}}
   const a=e.target.closest('.day');startDay=a?a.dataset.day:null},{passive:true});
  el.addEventListener('touchmove',e=>{if(mode==='v'||mode==='x-')return;const t=e.touches[0],mx=t.clientX-sx,my=t.clientY-sy;
   if(!mode){if(Math.abs(mx)<10&&Math.abs(my)<10)return;mode=Math.abs(mx)>Math.abs(my)*1.4?'h':'v';if(mode==='v')return;el.classList.add('drag')}
