@@ -38,23 +38,23 @@ html,body,.app{touch-action:auto!important}
 body.mapsmall #mapwrap{height:0;min-height:0;border:0}
 body.mapbig #mapwrap{height:60vh;height:60svh;min-height:320px}
 #map{position:absolute;inset:0;background:var(--sea)}
-.maptools{position:absolute;right:8px;bottom:calc(var(--cbh,50px) + 8px);z-index:500;display:flex;gap:6px;flex-wrap:wrap}
+.maptools{position:absolute;right:8px;bottom:8px;z-index:500;display:flex;gap:6px;flex-wrap:wrap}
 .maptools button{border:0;border-radius:999px;background:color-mix(in srgb,var(--bg) 88%,transparent);color:var(--ink);padding:4px 11px;font-size:13px;font-weight:500;box-shadow:0 1px 3px rgba(0,0,0,.2);min-height:30px}
 .pill{border:0;border-radius:999px;background:var(--bg);color:var(--ink);padding:8px 14px;font-size:15px;font-weight:500;box-shadow:0 1px 4px rgba(0,0,0,.25);min-height:44px}
 #pickbar{position:absolute;left:10px;right:10px;top:10px;z-index:600;display:none;align-items:center;gap:8px;background:var(--ink);color:var(--bg);padding:10px 12px;border-radius:12px;font-size:15px}
 #pickbar.on{display:flex}#pickbar span{flex:1}
 #pickbar button{background:var(--bg);color:var(--ink);border:0;border-radius:8px;padding:8px 12px;min-height:40px}
 #side{display:flex;flex-direction:column}
-#chips{position:sticky;top:calc(var(--mh,max(220px,33svh)) - var(--cbh,50px));margin-top:calc(-1 * var(--cbh,50px));z-index:6;display:flex;gap:6px;overflow-x:auto;padding:8px 12px;background:var(--bg);background:color-mix(in srgb,var(--bg) 92%,transparent);border-bottom:1px solid color-mix(in srgb,var(--line) 70%,transparent);scrollbar-width:none}
-@supports ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){#chips{background:color-mix(in srgb,var(--bg) 58%,transparent);-webkit-backdrop-filter:blur(14px) saturate(1.5);backdrop-filter:blur(14px) saturate(1.5)}}
-body.mapsmall #chips{top:0;margin-top:0}
+#chips{position:sticky;top:33vh;top:max(220px,33svh);top:var(--mh,max(220px,33svh));z-index:4;display:flex;gap:6px;overflow-x:auto;padding:8px 12px;background:transparent;scrollbar-width:none}
+body.mapsmall #chips{top:0}
 #chips::-webkit-scrollbar{display:none}
-.chip{flex:none;position:relative;border:1px solid var(--line);border-color:color-mix(in srgb,var(--ink) 14%,transparent);background:var(--bg);background:color-mix(in srgb,var(--bg) 60%,transparent);color:var(--ink);border-radius:999px;padding:4px 11px;font-size:14px;min-height:34px;display:flex;align-items:center;gap:6px;white-space:nowrap}
+.chip{flex:none;position:relative;border:1px solid var(--line);border-color:color-mix(in srgb,var(--ink) 14%,transparent);background:var(--bg);background:color-mix(in srgb,var(--bg) 90%,transparent);color:var(--ink);border-radius:999px;padding:4px 11px;font-size:14px;min-height:34px;display:flex;align-items:center;gap:6px;white-space:nowrap;box-shadow:0 1px 4px rgba(0,0,0,.12)}
 .chip[aria-label]{font-size:17px;padding:4px 10px}
 .chip::after{content:"";position:absolute;inset:-6px -3px}
 .chip i{width:8px;height:8px}
 .chip i{border-radius:50%;background:var(--c)}
 .chip[aria-pressed=true]{background:var(--pri-soft);background:color-mix(in srgb,var(--pri) 16%,var(--bg));color:var(--pri-t);border-color:var(--pri);font-weight:700}
+@supports ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){.chip{background:color-mix(in srgb,var(--bg) 62%,transparent);-webkit-backdrop-filter:blur(10px) saturate(1.6);backdrop-filter:blur(10px) saturate(1.6)}.chip[aria-pressed=true]{background:color-mix(in srgb,var(--pri) 18%,color-mix(in srgb,var(--bg) 70%,transparent))}}
 #days{padding:12px 12px 120px;display:flex;flex-direction:column;gap:14px;touch-action:pan-y}
 #days.drag{transition:none}
 .day{background:var(--card);border-radius:16px;padding:14px 12px 10px;border-top:5px solid var(--c)}
@@ -233,7 +233,7 @@ path.casing{stroke:var(--casing)}
  #side{order:1;overflow:auto;border-right:1px solid var(--line)}
  #mapwrap{order:2;position:relative;height:auto;top:auto}
  body.mapsmall #mapwrap{height:auto;border:0}
- #chips{top:0;margin-top:0}
+ #chips{top:0}
  #sheet,#psheet,#csheet,#lsheet{left:auto;right:16px;bottom:16px;width:400px;border-radius:18px;transform:translateX(120%)}
  #sheet.on,#psheet.on,#csheet.on,#lsheet.on{transform:none}
  #scrim.on{display:none}
@@ -359,7 +359,6 @@ let map,geo=null,graph=null,routeLayer,arrowLayer,arrowLines=[],pinLayer,sortabl
 
 /* ---------- map ---------- */
 map=L.map('map',{zoomControl:false,dragging:true,attributionControl:false,minZoom:5,maxZoom:13,zoomSnap:.25,maxBounds:[[62.6,-26.5],[67.4,-11.5]]}).setView([64.9,-18.6],6);
-{const ch0=$('#chips'),fc=()=>document.documentElement.style.setProperty('--cbh',((window.matchMedia&&matchMedia('(min-width:900px)').matches)?0:ch0.offsetHeight)+'px');fc();if(window.ResizeObserver)new ResizeObserver(fc).observe(ch0);addEventListener('resize',fc);}
 {const mw=$('#mapwrap'),fit=()=>document.documentElement.style.setProperty('--mh',mw.getBoundingClientRect().height+'px');fit();if(window.ResizeObserver)new ResizeObserver(fit).observe(mw);addEventListener('resize',fit);}
 new ResizeObserver(()=>map.invalidateSize()).observe(document.getElementById('mapwrap'));
 const baseLayer=L.layerGroup().addTo(map);
@@ -552,7 +551,7 @@ function drawMap(fit){
    const m=L.marker([s.lat,s.lng],{icon:pinIcon(c,stay?'숙':n,(stay?'stay':'')+(S.stop===s.id?' sel':'')),zIndexOffset:S.stop===s.id?1000:n});
    m.bindTooltip(placeInfo(s.name,s.tag).t,{className:'lbl',direction:'top',offset:[0,stay?-12:-32]});m.on('click',()=>openStop(s.id,true));m.addTo(pinLayer);bounds.push([s.lat,s.lng])});
  }
- if(fit&&bounds.length){map.fitBounds(bounds,{paddingTopLeft:[30,30],paddingBottomRight:[30,30+((window.matchMedia&&matchMedia('(min-width:900px)').matches)?0:$('#chips').offsetHeight)],maxZoom:11})}
+ if(fit&&bounds.length){map.fitBounds(bounds,{padding:[30,30],maxZoom:11})}
  drawArrows();
 }
 /* 진행 방향 화살표: 선 가운데, 선 두께 안에 흰 몸통만. 화면 픽셀 기준 일정 간격.
