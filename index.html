@@ -487,7 +487,7 @@ function numbering(k){const m=new Map();let n=0;stopsOf(k).forEach(s=>{if(hasLoc
 /* ---------- render ---------- */
 function renderChips(){
  const ks=dayKeys();
- const ch=$('#chips');ch.innerHTML=`<button class="chip" data-k="prep" aria-pressed="${S.sel==='prep'}">🧳 준비</button><button class="chip" data-k="all" aria-pressed="${S.sel==='all'}" style="--c:var(--ink)">전체</button>`+ks.map(k=>`<button class="chip" data-k="${esc(k)}" aria-pressed="${S.sel===k}" style="--c:${color(k)}"><i></i>${esc(S.days.get(k).label||k)}</button>`).join('')+`<button class="chip" data-k="cost" aria-pressed="${S.sel==='cost'}">💰 비용</button>`;
+ const ch=$('#chips');ch.innerHTML=`<button class="chip" data-k="prep" aria-pressed="${S.sel==='prep'}" aria-label="준비물" title="준비물">🧳</button><button class="chip" data-k="cost" aria-pressed="${S.sel==='cost'}" aria-label="비용" title="비용">💰</button><button class="chip" data-k="all" aria-pressed="${S.sel==='all'}" style="--c:var(--ink)">전체</button>`+ks.map(k=>`<button class="chip" data-k="${esc(k)}" aria-pressed="${S.sel===k}" style="--c:${color(k)}"><i></i>${esc(S.days.get(k).label||k)}</button>`).join('');
  const b=ch.querySelector('[aria-pressed="true"]');if(b){const left=b.offsetLeft-(ch.clientWidth-b.offsetWidth)/2;if(Math.abs(ch.scrollLeft-left)>4)ch.scrollTo({left:Math.max(0,left),behavior:renderChips.done?'smooth':'auto'})}
  renderChips.done=true;
 }
