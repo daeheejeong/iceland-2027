@@ -1,0 +1,8 @@
+{
+  // Cloudflare Workers, 정적 페이지만 (서버 코드 없음)
+  "name": "iceland-2027",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./"
+  }
+}
