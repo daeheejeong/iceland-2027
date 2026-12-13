@@ -54,7 +54,7 @@ body.mapsmall #chips{top:0}
 .chip i{width:8px;height:8px}
 .chip i{border-radius:50%;background:var(--c)}
 .chip[aria-pressed=true]{background:var(--pri-soft);background:color-mix(in srgb,var(--pri) 16%,var(--bg));color:var(--pri-t);border-color:var(--pri);font-weight:700}
-@supports ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){.chip{background:color-mix(in srgb,var(--bg) 62%,transparent);-webkit-backdrop-filter:blur(10px) saturate(1.6);backdrop-filter:blur(10px) saturate(1.6)}.chip[aria-pressed=true]{background:color-mix(in srgb,var(--pri) 18%,color-mix(in srgb,var(--bg) 70%,transparent))}}
+@supports ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){.chip{background:color-mix(in srgb,var(--bg) 50%,transparent);-webkit-backdrop-filter:blur(10px) saturate(1.6);backdrop-filter:blur(10px) saturate(1.6)}.chip[aria-pressed=true]{background:color-mix(in srgb,var(--pri) 18%,color-mix(in srgb,var(--bg) 70%,transparent))}}
 #days{padding:12px 12px 120px;display:flex;flex-direction:column;gap:14px;touch-action:pan-y}
 #days.drag{transition:none}
 .day{background:var(--card);border-radius:16px;padding:14px 12px 10px;border-top:5px solid var(--c)}
