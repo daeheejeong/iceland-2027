@@ -150,6 +150,10 @@ path.casing{stroke:var(--casing)}
 .cb .tr{height:10px;border-radius:5px;background:var(--line);overflow:hidden}.cb .tr i{display:block;height:100%;border-radius:5px;background:var(--c,var(--ink))}
 .cb .am{font-size:14px;font-weight:600;font-variant-numeric:tabular-nums;text-align:right;min-width:72px}
 .cb .am small{display:block;font-size:11px;font-weight:400;color:var(--mute)}
+.pie{display:flex;flex-direction:column;align-items:center;gap:10px;padding-top:4px}.pie svg{width:180px;height:180px}
+.pie .pt1{font-size:3px;fill:var(--mute);text-anchor:middle}.pie .pt2{font-size:3.8px;font-weight:700;fill:var(--ink);text-anchor:middle}
+.plg{list-style:none;margin:0;padding:0;width:100%}.plg li{display:flex;align-items:center;gap:8px;padding:6px 0;border-top:1px solid var(--line);font-size:14px}.plg li:first-child{border-top:0}
+.plg i{width:12px;height:12px;border-radius:3px;flex:none}.plg .pn{flex:1;min-width:0}.plg .pa{font-variant-numeric:tabular-nums;text-align:right}.plg .pp{width:52px;text-align:right;color:var(--mute);font-variant-numeric:tabular-nums}
 .cnone{font-size:14px;color:var(--mute);padding:4px 0}
 .cbtns{display:flex;flex-direction:column;gap:8px;margin:4px 0 10px}
 .cbtns .btn,.dcost .btn{width:100%;justify-content:center;min-height:50px;font-size:16px;border-radius:12px}
@@ -804,6 +808,14 @@ const av1=k=>`<span class="av" style="background:${PCOL[k]||'#888'}" aria-label=
 function shares(list){const m={seo:0,dae:0,chae:0,sang:0};list.forEach(e=>{const v=krw(e),k=PKEY[e.bearer];if(k)m[k]+=v;else PEOPLE.forEach(p=>m[p[0]]+=v/4)});return m}
 function paidBy(list){const m={seo:0,dae:0,chae:0,sang:0};list.forEach(e=>{const k=PKEY[e.payer];if(k)m[k]+=krw(e)});return m}
 const bar=(who,v,max,col)=>`<div class="cb" style="--c:${col}"><span class="who">${who}</span><span class="tr"><i style="width:${max>0?Math.max(v>0?3:0,Math.round(v/max*100)):0}%"></i></span><span class="am">${fK(v)}</span></div>`;
+const PIECOL=['#3b82f6','#f97316','#10b981','#a855f7','#eab308','#ef4444','#14b8a6','#8b93a1'];
+function pie(cats,tot){
+ let c=cats;if(c.length>8){const rest=c.slice(7).reduce((a,x)=>a+x[1],0);c=[...c.slice(0,7),['그 밖', rest]]}
+ const sum=c.reduce((a,x)=>a+x[1],0)||1,R=15.915,pct=v=>Math.round(v/sum*1000)/10;let off=0;
+ const segs=c.map(([n,v],i)=>{const len=v/sum*100,el=`<circle r="${R}" cx="21" cy="21" fill="none" stroke="${PIECOL[i%8]}" stroke-width="7" stroke-dasharray="${len} ${100-len}" stroke-dashoffset="${25-off}"><title>${esc(n)} ${pct(v)}%</title></circle>`;off+=len;return el}).join('');
+ return `<div class="pie"><svg viewBox="0 0 42 42" role="img" aria-label="구분별 비율"><circle r="${R}" cx="21" cy="21" fill="none" stroke="var(--line)" stroke-width="7"/>${segs}<text x="21" y="20.2" class="pt1">${c.length}개 구분</text><text x="21" y="25" class="pt2">${fK(tot)}</text></svg>
+ <ul class="plg">${c.map(([n,v],i)=>`<li><i style="background:${PIECOL[i%8]}"></i><span class="pn">${esc(n)}</span><span class="pa">${fK(v)}</span><span class="pp">${pct(v)}%</span></li>`).join('')}</ul></div>`;
+}
 function renderCost(){
  if(!API)return `<div class="empty">비용은 시트 연결 뒤에 보여요</div>`;
  if(!S.loadedE)return `<div class="empty">${S.apiErr?'시트에서 비용을 불러오지 못했어요':'비용을 불러오는 중이에요'}</div>`;
@@ -818,10 +830,9 @@ function renderCost(){
  <div class="ctot"><small>${S.cview==='trip'?'여행 중 쓴 돈':'지금까지 쓴 돈'}</small><b>${fK(tot)}</b></div>
  <div class="chalf"><div><small>인당 평균</small><b>${fK(tot/4)}</b></div>
   <div><small>카드 · 현금</small><b>${tot>0?`카드 ${cp}%`:'–'}</b><span>현금 ${fK(cash)}</span><span class="cmix"><i style="width:${cp}%;background:var(--ink)"></i><i style="width:${tot>0?100-cp:0}%;background:#b98500"></i></span></div></div>
- <div class="csec"><h3>사람별 부담</h3><p class="cap">비용 부담이 '공통'이면 4명이 똑같이 나눠요</p>${PEOPLE.map(([k,n,c])=>bar(`${av1(k)}${n}`,sh[k],pmax,c)).join('')}</div>
  <div class="csec"><h3>부부별 부담</h3>${cpl.map(([ks,n,v])=>bar(`<span class="avs">${ks.map(av1).join('')}</span>${n}`,v,cmax,PCOL[ks[0]])).join('')}</div>
  <div class="csec"><h3>실제 결제한 돈</h3>${PEOPLE.map(([k,n,c])=>bar(`${av1(k)}${n}`,pb[k],bmax,c)).join('')}</div>
- <div class="csec"><h3>구분별</h3>${cats.length?cats.map(([n,v])=>bar(esc(n),v,catmax,'var(--ink)')).join(''):'<p class="cnone">아직 기록이 없어요</p>'}</div>
+ <div class="csec"><h3>구분별</h3>${cats.length?pie(cats,tot):'<p class="cnone">아직 기록이 없어요</p>'}</div>
  <div class="cbtns"><button class="btn" type="button" data-clist>상세보기${l.length?` (${l.length}건)`:''}</button><button class="btn pri" type="button" data-cadd="">비용 추가</button></div>
  <p class="crate">원화는 시트 값이에요. 카드 명세서 금액이 있으면 그 값을, 없으면 예상 원화를 써요</p>`;
 }
