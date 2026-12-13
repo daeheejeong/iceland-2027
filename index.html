@@ -586,7 +586,11 @@ function selectDay(k,dir){
  if(wide()){$('#side').scrollTop=0}else{const h=$('.top').offsetHeight;if(scrollY>h)window.scrollTo({top:h})}
  if(dir&&$('#days').animate)$('#days').animate([{transform:`translateX(${dir*48}px)`,opacity:.2},{transform:'none',opacity:1}],{duration:220,easing:'ease-out'});
 }
-$('#chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;selectDay(b.dataset.k,0)});
+$('#chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;const was=S.sel;selectDay(b.dataset.k,0);if(S.sel!==was)swipeHint()});
+/* 스와이프 안내: 스와이프로 탭을 넘긴 적 없는 기기에서, 페이지를 연 뒤 한 번만 */
+function swipeHint(){if(swipeHint.done||wide())return;try{if(localStorage.getItem('ice-swiped'))return}catch(_){}swipeHint.done=true;
+ const d=$('#days');if(d.animate&&!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches))setTimeout(()=>d.animate([{transform:'none'},{transform:'translateX(-36px)',offset:.3},{transform:'translateX(22px)',offset:.65},{transform:'none'}],{duration:800,easing:'ease-in-out'}),150);
+ toast('좌우로 스와이프하면 탭이 넘어가요')}
 /* 상세 목록 좌우 스와이프: 왼쪽으로 밀면 다음 날, 오른쪽이면 이전 날(첫날에서 오른쪽은 전체). 전체에서 왼쪽으로 밀면 손가락 아래 날짜로 */
 (()=>{const el=$('#days');let sx=0,sy=0,st=0,mode='',dx=0,startDay=null,swiped=false;
  const order=()=>['prep','cost','all',...dayKeys()];
@@ -602,7 +606,7 @@ $('#chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b
   if(Math.abs(dx)<70&&!(Math.abs(dx)>35&&v>.45))return;swiped=true;setTimeout(()=>swiped=false,350);
   const ks=order(),i=ks.indexOf(S.sel),dir=dx<0?1:-1;
   let k=null;if(S.sel==='all'&&dir===1)k=startDay||dayKeys()[0];else k=ks[i+dir];
-  if(k)selectDay(k,dir)};
+  if(k){selectDay(k,dir);try{localStorage.setItem('ice-swiped','1')}catch(_){}}};
  el.addEventListener('touchend',end);el.addEventListener('touchcancel',()=>{if(mode==='h'){el.classList.remove('drag');el.style.transform='';el.style.opacity=''}mode=''});
  el.addEventListener('click',e=>{if(swiped){e.stopPropagation();e.preventDefault()}},true);
 })();
