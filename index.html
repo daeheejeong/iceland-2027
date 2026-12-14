@@ -4,6 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
 <title>아이슬란드 링로드 2027</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101517" media="(prefers-color-scheme: dark)">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="아이슬란드">
 <meta name="claude:search" content="여행 일정과 동선 지도를 한 화면에 보여 주는 페이지입니다. 날짜별로 방문 순서가 번호 핀과 색깔 경로로 지도에 그려지고, 목록에서 끌어서 순서를 바꾸거나 다른 날로 옮기면 경로가 바로 바뀝니다. 함께 가는 사람들이 같은 일정을 보고 고칠 수 있는 공유 여행 플래너입니다.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap">
@@ -1046,5 +1055,6 @@ function showUpd(at){const el=$('#upd'),d=new Date(at);if(!at||isNaN(d)){el.hidd
 renderAll();
 }
 </script>
+<script>if('serviceWorker'in navigator&&/^https:/.test(location.protocol))addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{}));</script>
 </body>
 </html>
