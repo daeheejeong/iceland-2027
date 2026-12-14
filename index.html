@@ -464,7 +464,7 @@ function route(P,Q){
 
 /* ---------- data helpers ---------- */
 const dayKeys=()=>[...S.days.keys()].sort();
-const color=k=>COLORS[Math.max(0,dayKeys().indexOf(k))%COLORS.length];
+const DAYC={'0709':'#9aa3ad'};const color=k=>DAYC[k]||COLORS[Math.max(0,dayKeys().filter(x=>!DAYC[x]).indexOf(k))%COLORS.length];
 const stopsOf=k=>[...S.stops.values()].filter(s=>s.day===k).sort((a,b)=>(a.order??0)-(b.order??0));
 const hasLoc=s=>typeof s.lat==='number'&&typeof s.lng==='number';
 function startOf(k){const ks=dayKeys(),i=ks.indexOf(k);for(let j=i-1;j>=0;j--){const l=stopsOf(ks[j]).filter(hasLoc);if(l.length){return l.filter(s=>s.kind==='stay').pop()||l[l.length-1]}}return null}
