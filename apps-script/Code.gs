@@ -23,6 +23,8 @@ function doPost(e) {
       case 'ping': return out_({ ok: true });
       case 'load': return out_({ ok: true, prep: readPrep_(), exp: readExp_(), lists: lists_() });
       case 'prep': return out_(withLock_(function () { return setPrep_(req); }));
+      case 'addPrep': return out_(withLock_(function () { return addPrep_(req); }));
+      case 'delPrep': return out_(withLock_(function () { return delPrep_(req); }));
       case 'addExp': return out_(withLock_(function () { return addExp_(req); }));
       case 'updExp': return out_(withLock_(function () { return updExp_(req); }));
       case 'delExp': return out_(withLock_(function () { return delExp_(req); }));
@@ -98,6 +100,38 @@ function setPrep_(req) {
   }
   sh.getRange(row, 4, 1, 4).setValues([vals]);
   return { ok: true, row: row };
+}
+
+// 새 품목: 같은 구분의 마지막 줄 바로 아래에 넣고, 구분이 없거나 처음 보는 구분이면 맨 아래에 붙여요
+function addPrep_(req) {
+  var sh = sheet_(PREP_SHEET), cat = str_(req.cat), name = str_(req.name), qty = str_(req.qty);
+  if (!name || name.length > 100 || cat.length > 40 || qty.length > 40) return { ok: false, error: 'bad_request' };
+  if (findPrepRow_(sh, 0, name)) return { ok: false, error: 'dup' };
+  var last = sh.getLastRow(), at = 0;
+  if (cat && last > PREP_HEAD) {
+    var cats = sh.getRange(PREP_HEAD + 1, 1, last - PREP_HEAD, 1).getDisplayValues();
+    for (var i = cats.length - 1; i >= 0; i--) if (str_(cats[i][0]) === cat) { at = PREP_HEAD + 1 + i; break; }
+  }
+  var row;
+  if (at) { sh.insertRowAfter(at); row = at + 1; }
+  else { row = Math.max(last, PREP_HEAD) + 1; at = row - 1; }
+  if (at > PREP_HEAD) {
+    var src = sh.getRange(at, 1, 1, 9), dst = sh.getRange(row, 1, 1, 9);
+    src.copyTo(dst, SpreadsheetApp.CopyPasteType.PASTE_FORMAT, false);
+    src.copyTo(dst, SpreadsheetApp.CopyPasteType.PASTE_DATA_VALIDATION, false);
+  }
+  sh.getRange(row, 1, 1, 9).setValues([[cat, name, qty, '', '', '', '', '', '']]);
+  return { ok: true, row: row };
+}
+
+// 품목 줄을 통째로 지워요 (준비물 탭은 계산식이 없어서 줄을 지워도 돼요)
+function delPrep_(req) {
+  var sh = sheet_(PREP_SHEET), name = str_(req.name);
+  if (!name) return { ok: false, error: 'bad_request' };
+  var row = findPrepRow_(sh, Number(req.row), name);
+  if (!row) return { ok: false, error: 'moved' };
+  sh.deleteRow(row);
+  return { ok: true };
 }
 
 /* ---------- 비용관리: A~O ---------- */

@@ -257,6 +257,17 @@ body.gated{overflow:hidden}
 .pst.on small{color:var(--c)}
 .pst.done{background:color-mix(in srgb,var(--c) 22%,transparent)}
 .phint{grid-column:1/-1;margin:0;font-size:12px;color:var(--mute);text-align:center}
+.pdel{grid-column:1/-1;min-height:44px;border:1px solid color-mix(in srgb,#dc2626 40%,transparent);border-radius:12px;background:transparent;color:#dc2626;font-size:15px;font-weight:500}
+.padd{list-style:none;padding:12px 0 4px;display:flex;flex-wrap:wrap;gap:8px}
+.padd input,.padd select{min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);padding:0 10px;font-size:16px}
+.padd #pa-name{flex:1 1 60%;min-width:0}.padd #pa-qty{flex:0 0 72px;width:72px}.padd select{flex:1 1 40%;min-width:0}
+.padd .btn{flex:0 0 auto}
+#cfm{position:fixed;inset:0;z-index:1000;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:24px}
+#cfm[hidden]{display:none}
+#cfm .cbox{background:var(--bg);color:var(--ink);border-radius:16px;padding:20px 18px 16px;width:100%;max-width:340px;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+#cfm h3{margin:0 0 8px;font-size:18px}#cfm p{margin:0;font-size:15px;line-height:1.5;color:var(--mute);overflow-wrap:anywhere}
+#cfm .cfa{display:flex;gap:8px;margin-top:18px}#cfm .cfa .btn{flex:1;justify-content:center;min-height:48px}
+.btn.del{background:#dc2626;border-color:#dc2626;color:#fff}
 .cview{margin:0 0 8px}
 #cs-cardw[hidden],#cs-dayw[hidden]{display:none}
 </style>
@@ -342,6 +353,7 @@ body.gated{overflow:hidden}
  <ul class="clist" id="ls-list"></ul>
  <div class="acts"><button class="btn" id="ls-close" type="button">닫기</button></div>
 </div>
+<div id="cfm" role="alertdialog" aria-modal="true" aria-labelledby="cfm-t" aria-describedby="cfm-m" hidden><div class="cbox"><h3 id="cfm-t"></h3><p id="cfm-m"></p><div class="cfa"><button class="btn" id="cfm-no" type="button">취소</button><button class="btn del" id="cfm-yes" type="button">삭제</button></div></div></div>
 <div id="toast" role="status"><span id="toast-t"></span><button id="toast-b" type="button" hidden>되돌리기</button></div>
 <div id="gate" hidden><form id="gate-form" autocomplete="off"><h2>아이슬란드 링로드</h2><p>일행 암호를 넣어 주세요. 한 번 넣으면 이 기기에서는 다시 묻지 않아요.</p>
  <input id="gate-in" type="password" autocomplete="current-password" enterkeyhint="go" aria-label="일행 암호" placeholder="암호"><p class="gmsg" id="gate-msg" role="status"></p>
@@ -763,14 +775,30 @@ function prepRow(p){
 }
 function stBtn(i,s){const [k,n,col]=PEOPLE[i];return `<button type="button" class="pst${s?' on':''}${s==='완료'?' done':''}" style="--c:${col}" data-pk="${i}" data-s="${esc(s)}">${n}<small>${s||'없음'}</small></button>`}
 function editHtml(id){const p=S.prep.get(id);
- return `<div class="pedit">${PEOPLE.map((_,i)=>stBtn(i,p?p.who[i]:'')).join('')}<p class="phint">누를 때마다 없음 → 챙길 것 → 완료로 바뀌어요</p><button class="pok" type="button" data-pok="${esc(id)}">확인</button></div>`}
+ return `<div class="pedit">${PEOPLE.map((_,i)=>stBtn(i,p?p.who[i]:'')).join('')}<p class="phint">누를 때마다 없음 → 챙길 것 → 완료로 바뀌어요</p><button class="pok" type="button" data-pok="${esc(id)}">확인</button><button class="pdel" type="button" data-pdel="${esc(id)}">이 품목 삭제</button></div>`}
 function prepSub(){const l=prepOf(S.pgrp),items=l.filter(p=>!p.info);$('#ps-sub').textContent=items.length?`다 챙김 ${doneCount(l)}/${items.length} · 수정을 눌러 사람별로 표시해요`:'';}
 function fillPrep(){
  const l=prepOf(S.pgrp);$('#ps-title').textContent=S.pgrp||'준비물';prepSub();
  const subs=new Set(l.map(x=>x.cat));let last='',html='';
  l.forEach(p=>{const sub=p.cat&&p.cat!==p.grp?p.cat.replace(/^옷-/,''):'';if(sub&&sub!==last&&subs.size>1){html+=`<li class="pcat">${esc(sub)}</li>`}last=sub;html+=prepRow(p)});
- $('#ps-list').innerHTML=html||'<li class="empty">항목이 없어요</li>';
+ $('#ps-list').innerHTML=(html||'<li class="empty">항목이 없어요</li>')+addHtml(l);
 }
+function addHtml(l){ /* 새 품목: 구분은 이 목록의 마지막 구분이 기본 */
+ if(S.pgrp==='참고')return '';
+ const cats=[...new Set([...S.prep.values()].map(p=>p.cat).filter(c=>c&&c!=='참고'))],def=S.pgrp==='분류 전'?'':((l[l.length-1]||{}).cat||'');
+ return `<li class="padd"><input id="pa-name" placeholder="새 품목 이름" maxlength="100" enterkeyhint="done" autocomplete="off" aria-label="새 품목 이름"><input id="pa-qty" placeholder="수량" maxlength="40" autocomplete="off" aria-label="수량"><select id="pa-cat" aria-label="구분"><option value="">분류 없음</option>${cats.map(c=>`<option${c===def?' selected':''}>${esc(c)}</option>`).join('')}</select><button class="btn pri" id="pa-add" type="button">추가</button></li>`}
+/* 지우기 전 확인 창: 삭제 버튼은 빨강 */
+function askDel(title,msg){return new Promise(res=>{const d=$('#cfm'),yes=$('#cfm-yes'),no=$('#cfm-no');$('#cfm-t').textContent=title;$('#cfm-m').textContent=msg;d.hidden=false;no.focus();
+ const done=v=>{d.hidden=true;yes.onclick=no.onclick=d.onclick=null;removeEventListener('keydown',key,true);res(v)};
+ const key=e=>{if(e.key==='Escape'){e.stopImmediatePropagation();e.preventDefault();done(false)}};
+ yes.onclick=()=>done(true);no.onclick=()=>done(false);d.onclick=e=>{if(e.target===d)done(false)};addEventListener('keydown',key,true)})}
+async function addPrepItem(){const n=$('#pa-name'),b=$('#pa-add');if(!n||b.disabled)return;const name=n.value.trim();if(!name){n.focus();return}
+ if([...S.prep.values()].some(p=>p.name===name)){toast('같은 이름의 품목이 이미 있어요');return}
+ b.disabled=true;b.textContent='추가 중…';
+ const r=await api('addPrep',{cat:$('#pa-cat').value,name,qty:$('#pa-qty').value.trim()});
+ b.disabled=false;b.textContent='추가';
+ if(r.ok){toast('시트에 품목을 추가했어요');n.value='';$('#pa-qty').value='';reloadSheet()}else apiErrToast(r)}
+$('#ps-list').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='pa-name'&&!e.isComposing){e.preventDefault();addPrepItem()}});
 function openPrep(g){S.pgrp=g;S.pedit=null;fillPrep();const ps=$('#psheet');ps.scrollTop=0;ps.classList.add('on');$('#scrim').classList.add('on')}
 function closePrep(){$('#psheet').classList.remove('on');$('#scrim').classList.remove('on');S.pgrp=null;S.pedit=null}
 function patchPrep(){ /* 새로 불러오면 열린 목록은 편집 중인 행을 건드리지 않고 원만 바꿈 */
@@ -787,6 +815,12 @@ function setEdit(id){
 $('#ps-list').addEventListener('click',async e=>{
  const pe=e.target.closest('[data-pe]');if(pe){setEdit(S.pedit===pe.dataset.pe?null:pe.dataset.pe);return}
  const st=e.target.closest('.pst');if(st){const s=PSTATES[(PSTATES.indexOf(st.dataset.s)+1)%PSTATES.length];const t=document.createElement('div');t.innerHTML=stBtn(+st.dataset.pk,s);st.replaceWith(t.firstElementChild);return}
+ if(e.target.closest('#pa-add')){addPrepItem();return}
+ const pd=e.target.closest('[data-pdel]');if(pd){const p=S.prep.get(pd.dataset.pdel);if(!p)return;
+  if(!await askDel('품목을 지울까요?',`'${p.name}' 품목을 지우면 스프레드시트 '준비물' 탭에서도 지워져요. 정말 지울까요?`))return;
+  pd.disabled=true;pd.textContent='지우는 중…';const r=await api('delPrep',{row:p.row,name:p.name});
+  if(r.ok){S.prep.delete(p.id);S.pedit=null;fillPrep();patchPrep();toast('시트에서 품목을 지웠어요');reloadSheet()}else{pd.disabled=false;pd.textContent='이 품목 삭제';apiErrToast(r);if(r.error==='moved')reloadSheet()}
+  return}
  const ok=e.target.closest('[data-pok]');if(!ok)return;
  const id=ok.dataset.pok,li=ok.closest('.pi'),p=S.prep.get(id);if(!p)return;
  const who=[0,1,2,3].map(i=>li.querySelector(`.pst[data-pk="${i}"]`).dataset.s);
@@ -918,8 +952,8 @@ $('#cs-save').addEventListener('click',async()=>{
  else{apiErrToast(r);if(r.error==='changed'){closeCost();reloadSheet()}}
 });
 $('#cs-del').addEventListener('click',async()=>{const b=$('#cs-del');if(!C.id||C.busy)return;
- if(!b.dataset.arm){b.dataset.arm='1';b.textContent='한 번 더 누르면 삭제돼요';return}
- const old=S.exp.get(C.id);C.busy=true;b.disabled=true;b.textContent='지우는 중…';
+ const old=S.exp.get(C.id);if(!old)return;
+ if(!await askDel('비용을 지울까요?',`'${old.title||old.cat}' 건을 지우면 스프레드시트 '아이슬란드 비용관리' 탭에서도 지워져요. 정말 지울까요?`))return;C.busy=true;b.disabled=true;b.textContent='지우는 중…';
  const r=await api('delExp',{row:old.row,was:{cat:old.cat,title:old.title,amtN:old.amtN}});
  C.busy=false;b.disabled=false;
  if(r.ok){closeCost();toast('시트에서 비용을 지웠어요');reloadSheet()}else{b.textContent='삭제';b.dataset.arm='';apiErrToast(r);if(r.error==='changed'){closeCost();reloadSheet()}}});
@@ -958,7 +992,7 @@ dragClose($('#lsheet'),'#ls-grab,#ls-head',()=>closeList());
 try{const v=localStorage.getItem('ice-sel');if(v)S.sel=v;const c=localStorage.getItem('ice-cview');if(c)S.cview=c}catch(_){}
 function setSync(cls,t){const el=$('#sync');el.className='sync '+cls;el.querySelector('span').textContent=t}
 const getPass=()=>{try{return localStorage.getItem('ice-pass')||''}catch(_){return ''}};
-function apiErrToast(r){const m={pass:'암호가 맞지 않아요',locked:'암호를 여러 번 틀려서 10분 동안 잠겼어요',setup:'시트 쪽 암호 설정이 아직이에요',busy:'다른 사람이 저장 중이에요. 잠시 뒤 다시 해 주세요',moved:'시트에서 그 줄이 바뀌었어요. 새로 불러올게요',changed:'시트에서 그 줄이 바뀌었어요. 새로 불러올게요',bad_request:'입력값을 확인해 주세요',net:'연결이 안 돼요. 잠시 뒤 다시 해 주세요',noapi:'시트 연결 전이에요'};toast(m[r&&r.error]||'저장하지 못했어요. 잠시 뒤 다시 해 주세요')}
+function apiErrToast(r){const m={pass:'암호가 맞지 않아요',locked:'암호를 여러 번 틀려서 10분 동안 잠겼어요',setup:'시트 쪽 암호 설정이 아직이에요',busy:'다른 사람이 저장 중이에요. 잠시 뒤 다시 해 주세요',moved:'시트에서 그 줄이 바뀌었어요. 새로 불러올게요',changed:'시트에서 그 줄이 바뀌었어요. 새로 불러올게요',bad_request:'입력값을 확인해 주세요',dup:'같은 이름의 품목이 이미 있어요',bad_action:'시트 쪽 스크립트를 새로 배포해야 해요',net:'연결이 안 돼요. 잠시 뒤 다시 해 주세요',noapi:'시트 연결 전이에요'};toast(m[r&&r.error]||'저장하지 못했어요. 잠시 뒤 다시 해 주세요')}
 async function api(action,body,pass){
  if(!API)return {ok:false,error:'noapi'};
  try{
