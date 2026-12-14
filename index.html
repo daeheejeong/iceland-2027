@@ -35,7 +35,7 @@ button,a,.chip{touch-action:manipulation}
 .body:active{background:var(--card)}
 .upd{margin:2px 0 0;font-size:12px;color:var(--mute)}
 :focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-#sbar{position:fixed;left:0;right:0;top:0;height:max(6px,env(safe-area-inset-top));background:var(--bg);z-index:999}#sbar.sea{background:var(--sea)}
+#sbar{position:fixed;left:0;right:0;top:0;height:max(6px,env(safe-area-inset-top));background:var(--bg);z-index:999}#sbar.sea{background:var(--sea)}#sbar.off{display:none}
 .top{display:block;padding:8px 16px 7px;padding-top:calc(8px + env(safe-area-inset-top));background:var(--bg);border-bottom:1px solid var(--line)}
 .top h1{margin:0;font-size:20px;line-height:1.15;font-weight:700}
 .top p{margin:0;font-size:13px;color:var(--mute)}
@@ -208,8 +208,8 @@ path.casing{stroke:var(--casing)}
 /* sheet */
 #scrim{position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:900;display:none}
 #scrim.on{display:block}
-#sheet,#psheet,#csheet,#lsheet{position:fixed;left:0;right:0;bottom:0;z-index:901;background:var(--bg);border-radius:18px 18px 0 0;max-height:86vh;max-height:86svh;overflow:auto;overscroll-behavior:contain;padding:0 16px 24px;padding:0 max(16px,env(safe-area-inset-right)) calc(24px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));transform:translateY(105%);transition:transform .22s;box-shadow:0 -6px 24px rgba(0,0,0,.2)}
-#sheet.on,#psheet.on,#csheet.on,#lsheet.on{transform:none}
+#sheet,#psheet,#csheet,#lsheet{position:fixed;left:0;right:0;bottom:0;z-index:901;background:var(--bg);border-radius:18px 18px 0 0;max-height:86vh;max-height:86svh;overflow:auto;overscroll-behavior:contain;padding:0 16px 24px;padding:0 max(16px,env(safe-area-inset-right)) calc(24px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));transform:translateY(105%);transition:transform .22s;box-shadow:none}
+#sheet.on,#psheet.on,#csheet.on,#lsheet.on{transform:none;box-shadow:0 -6px 24px rgba(0,0,0,.2)}
 #sheet .grab,#psheet .grab,#csheet .grab,#lsheet .grab{padding:10px 0 12px;cursor:grab;touch-action:none}
 #sheet .bar,#psheet .bar,#csheet .bar,#lsheet .bar{width:44px;height:5px;border-radius:3px;background:var(--mute);opacity:.5;margin:0 auto}
 #sheet.drag,#psheet.drag,#csheet.drag,#lsheet.drag{transition:none}
@@ -393,7 +393,7 @@ map=L.map('map',{zoomControl:false,dragging:true,attributionControl:false,minZoo
 /* 상태바 색 맞추기. 아이폰(iOS 26)은 화면 맨 위에 붙은 고정 요소의 배경색으로 상태바를 칠해요. 그래서 맨 위에 얇은 고정 띠(#sbar)를 두고,
    헤더가 보이면 헤더색, 지도가 위에 붙으면 지도(바다)색으로 바꿔요. 안드로이드는 theme-color로 같은 색을 줘요 */
 {const mw=$('#mapwrap'),sb=$('#sbar'),metas=[...document.querySelectorAll('meta[name="theme-color"]')];let last=null;
- const upd=()=>{if(!sb)return;const stuck=window.scrollY>0&&getComputedStyle(mw).position==='sticky'&&mw.getBoundingClientRect().top<=sb.offsetHeight+1;if(stuck===last)return;last=stuck;sb.classList.toggle('sea',stuck);
+ const upd=()=>{if(!sb)return;const stuck=window.scrollY>0&&getComputedStyle(mw).position==='sticky'&&mw.getBoundingClientRect().top<=sb.offsetHeight+1;if(stuck===last)return;last=stuck;sb.classList.remove('off');const inset=sb.offsetHeight>6;sb.classList.toggle('sea',stuck);sb.classList.toggle('off',stuck&&!inset);
   const c=getComputedStyle(document.documentElement).getPropertyValue(stuck?'--sea':'--bg').trim();if(c)metas.forEach(m=>m.setAttribute('content',c));};
  addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd();
  const again=()=>{last=null;upd()};try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',again)}catch(_){}
