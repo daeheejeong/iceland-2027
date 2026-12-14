@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <title>아이슬란드 링로드 2027</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
@@ -25,7 +25,7 @@
 [hidden]{display:none!important}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
-body{margin:0;-webkit-tap-highlight-color:transparent;background:var(--bg);color:var(--ink);font:16px/1.5 "IBM Plex Sans KR",system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow-x:clip}
+body{margin:0;padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right);-webkit-tap-highlight-color:transparent;background:var(--bg);color:var(--ink);font:16px/1.5 "IBM Plex Sans KR",system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow-x:clip}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
 button,a,.chip{touch-action:manipulation}
@@ -45,6 +45,7 @@ button,a,.chip{touch-action:manipulation}
 .app{display:flex;flex-direction:column}
 html,body,.app{touch-action:auto!important}
 #mapwrap,#map{touch-action:none}
+#mapwrap:not(.stuck){background:var(--bg)}
 #mapwrap{position:sticky;top:0;z-index:5;height:33vh;height:33svh;min-height:220px;background:var(--sea);border-bottom:1px solid var(--line);transition:height .2s}
 body.mapsmall #mapwrap{height:0;min-height:0;border:0}
 body.mapbig #mapwrap{height:60vh;height:60svh;min-height:320px}
@@ -66,7 +67,7 @@ body.mapsmall #chips{top:0}
 .chip i{border-radius:50%;background:var(--c)}
 .chip[aria-pressed=true]{background:var(--pri-soft);background:color-mix(in srgb,var(--pri) 16%,var(--bg));color:var(--pri-t);border-color:var(--pri);font-weight:700}
 @supports ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){.chip{background:color-mix(in srgb,var(--bg) 50%,transparent);-webkit-backdrop-filter:blur(10px) saturate(1.6);backdrop-filter:blur(10px) saturate(1.6)}.chip[aria-pressed=true]{background:color-mix(in srgb,var(--pri) 18%,color-mix(in srgb,var(--bg) 70%,transparent))}}
-#days{padding:12px 12px 120px;display:flex;flex-direction:column;gap:14px;touch-action:pan-y}
+#days{padding:12px 12px 120px;padding-bottom:calc(120px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:14px;touch-action:pan-y}
 #days.drag{transition:none}
 .day{background:var(--card);border-radius:16px;padding:14px 12px 10px;border-top:5px solid var(--c)}
 .day header{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;align-items:start;padding:0 4px}
@@ -101,7 +102,7 @@ body.mapsmall #chips{top:0}
 .add{margin:8px 0 2px;width:100%;border:1px dashed var(--line);background:none;border-radius:12px;min-height:44px;color:var(--mute);font-size:15px}
 .foot details{margin-top:6px}.foot summary{cursor:pointer}.foot ul{margin:6px 0 0;padding-left:18px}
 .empty{padding:28px 16px;text-align:center;color:var(--mute)}
-.foot{font-size:13px;color:var(--mute);padding:0 16px 24px}
+.foot{font-size:13px;color:var(--mute);padding:0 16px 24px;padding-bottom:calc(24px + env(safe-area-inset-bottom))}
 /* prep */
 .ptitle{margin:2px 4px 0;font-size:19px;font-weight:700}
 .psub{margin:2px 4px 12px;font-size:14px;color:var(--mute)}
@@ -205,7 +206,7 @@ path.casing{stroke:var(--casing)}
 /* sheet */
 #scrim{position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:900;display:none}
 #scrim.on{display:block}
-#sheet,#psheet,#csheet,#lsheet{position:fixed;left:0;right:0;bottom:0;z-index:901;background:var(--bg);border-radius:18px 18px 0 0;max-height:86vh;max-height:86svh;overflow:auto;overscroll-behavior:contain;padding:0 16px 24px;transform:translateY(105%);transition:transform .22s;box-shadow:0 -6px 24px rgba(0,0,0,.2)}
+#sheet,#psheet,#csheet,#lsheet{position:fixed;left:0;right:0;bottom:0;z-index:901;background:var(--bg);border-radius:18px 18px 0 0;max-height:86vh;max-height:86svh;overflow:auto;overscroll-behavior:contain;padding:0 16px 24px;padding:0 max(16px,env(safe-area-inset-right)) calc(24px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));transform:translateY(105%);transition:transform .22s;box-shadow:0 -6px 24px rgba(0,0,0,.2)}
 #sheet.on,#psheet.on,#csheet.on,#lsheet.on{transform:none}
 #sheet .grab,#psheet .grab,#csheet .grab,#lsheet .grab{padding:10px 0 12px;cursor:grab;touch-action:none}
 #sheet .bar,#psheet .bar,#csheet .bar,#lsheet .bar{width:44px;height:5px;border-radius:3px;background:var(--mute);opacity:.5;margin:0 auto}
@@ -223,7 +224,7 @@ path.casing{stroke:var(--casing)}
 #sh-view .vg{font-size:13px;border:1px solid var(--line);border-radius:999px;padding:2px 9px}
 #sh-view .vm{font-size:16px;line-height:1.55;white-space:pre-wrap;margin:0 0 10px}
 #sh-view .vl{font-size:13px;color:var(--mute);margin:0 0 4px}
-#sh-view .acts,#psheet .acts,#csheet .acts,#lsheet .acts{position:sticky;bottom:0;display:flex;flex-direction:column;gap:8px;margin:12px -16px 0;padding:10px 16px max(14px,env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--line)}
+#sh-view .acts,#psheet .acts,#csheet .acts,#lsheet .acts{position:sticky;bottom:0;display:flex;flex-direction:column;gap:8px;margin:12px -16px 0;padding:10px 16px max(14px,calc(10px + env(safe-area-inset-bottom)));background:var(--bg);border-top:1px solid var(--line)}
 #sh-view .acts .btn,#psheet .acts .btn,#csheet .acts .btn,#lsheet .acts .btn{width:100%;justify-content:center;min-height:50px;font-size:16px;border-radius:12px}
 #sheet label{display:block;font-size:13px;color:var(--mute);margin:10px 0 4px}
 #sheet input,#sheet select,#sheet textarea{width:100%;font-size:16px;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--card);min-height:44px}
@@ -382,6 +383,13 @@ let map,geo=null,graph=null,routeLayer,arrowLayer,arrowLines=[],pinLayer,sortabl
 /* ---------- map ---------- */
 map=L.map('map',{zoomControl:false,dragging:true,attributionControl:false,minZoom:5,maxZoom:13,zoomSnap:.25,maxBounds:[[62.6,-26.5],[67.4,-11.5]]}).setView([64.9,-18.6],6);
 {const mw=$('#mapwrap'),fit=()=>document.documentElement.style.setProperty('--mh',mw.getBoundingClientRect().height+'px');fit();if(window.ResizeObserver)new ResizeObserver(fit).observe(mw);addEventListener('resize',fit);}
+/* 홈 화면 앱 상태바 색: 헤더가 보이면 헤더 색, 지도가 위에 붙으면 지도 색 (iOS는 위에 붙는 요소의 배경색을, 안드로이드는 theme-color를 씀) */
+{const mw=$('#mapwrap'),metas=[...document.querySelectorAll('meta[name="theme-color"]')];let last=null;
+ const upd=()=>{const stuck=mw.getBoundingClientRect().top<1;if(stuck===last)return;last=stuck;mw.classList.toggle('stuck',stuck);
+  const c=getComputedStyle(document.documentElement).getPropertyValue(stuck?'--sea':'--bg').trim();if(c)metas.forEach(m=>m.setAttribute('content',c));};
+ addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd();
+ const again=()=>{last=null;upd()};try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',again)}catch(_){}
+ if(window.MutationObserver)new MutationObserver(again).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});}
 new ResizeObserver(()=>map.invalidateSize()).observe(document.getElementById('mapwrap'));
 const baseLayer=L.layerGroup().addTo(map);
 routeLayer=L.layerGroup().addTo(map);arrowLayer=L.layerGroup().addTo(map);pinLayer=L.layerGroup().addTo(map);map.on('moveend',drawArrows);
