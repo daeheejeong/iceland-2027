@@ -2,9 +2,8 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" id="vp" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, interactive-widget=resizes-content">
-<script>/* 아이폰·아이패드만 화면 끝까지 그리기(홈 바 여백은 CSS로). 안드로이드는 내비게이션 바를 시스템이 따로 그리게 둬요 */
-if(/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1))document.getElementById('vp').content+=', viewport-fit=cover';
+<meta name="viewport" id="vp" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover, interactive-widget=resizes-content">
+<script>/* viewport-fit=cover: 아이폰·안드로이드(크롬 135+) 모두 화면 맨 아래(홈 바·제스처 바 뒤)까지 본문을 그려요. 아래 여백은 CSS의 safe-area로 */
 /* 페이지 핀치줌 막기(지도 안은 허용). iOS는 user-scalable=no를 무시해서 제스처 이벤트로 막아요 */
 ['gesturestart','gesturechange','gestureend'].forEach(t=>document.addEventListener(t,e=>{if(!(e.target.closest&&e.target.closest('#mapwrap')))e.preventDefault()},{passive:false}));
 document.addEventListener('touchmove',e=>{if(e.touches.length>1&&!(e.target.closest&&e.target.closest('#mapwrap')))e.preventDefault()},{passive:false});</script>
