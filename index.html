@@ -2,7 +2,9 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="viewport" id="vp" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
+<script>/* 아이폰·아이패드만 화면 끝까지 그리기(홈 바 여백은 CSS로). 안드로이드는 내비게이션 바를 시스템이 따로 그리게 둬요 */
+if(/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1))document.getElementById('vp').content+=', viewport-fit=cover';</script>
 <title>아이슬란드 링로드 2027</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
