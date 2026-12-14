@@ -35,7 +35,8 @@ button,a,.chip{touch-action:manipulation}
 .body:active{background:var(--card)}
 .upd{margin:2px 0 0;font-size:12px;color:var(--mute)}
 :focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-.top{display:block;padding:8px 16px 7px;background:var(--bg);border-bottom:1px solid var(--line)}
+#sbar{position:fixed;left:0;right:0;top:0;height:env(safe-area-inset-top);background:var(--bg);z-index:999}
+.top{display:block;padding:8px 16px 7px;padding-top:calc(8px + env(safe-area-inset-top));background:var(--bg);border-bottom:1px solid var(--line)}
 .top h1{margin:0;font-size:20px;line-height:1.15;font-weight:700}
 .top p{margin:0;font-size:13px;color:var(--mute)}
 .top .r1,.top .r2{display:flex;align-items:center;justify-content:space-between;gap:10px;min-width:0}
@@ -47,8 +48,7 @@ button,a,.chip{touch-action:manipulation}
 .app{display:flex;flex-direction:column}
 html,body,.app{touch-action:auto!important}
 #mapwrap,#map{touch-action:none}
-#mapwrap:not(.stuck){background:var(--bg)}
-#mapwrap{position:sticky;top:0;z-index:5;height:33vh;height:33svh;min-height:220px;background:var(--sea);border-bottom:1px solid var(--line);transition:height .2s}
+#mapwrap{position:sticky;top:0;top:env(safe-area-inset-top);z-index:5;height:33vh;height:33svh;min-height:220px;background:var(--sea);border-bottom:1px solid var(--line);transition:height .2s}
 body.mapsmall #mapwrap{height:0;min-height:0;border:0}
 body.mapbig #mapwrap{height:60vh;height:60svh;min-height:320px}
 #map{position:absolute;inset:0;background:var(--sea)}
@@ -59,7 +59,7 @@ body.mapbig #mapwrap{height:60vh;height:60svh;min-height:320px}
 #pickbar.on{display:flex}#pickbar span{flex:1}
 #pickbar button{background:var(--bg);color:var(--ink);border:0;border-radius:8px;padding:8px 12px;min-height:40px}
 #side{display:flex;flex-direction:column}
-#chips{position:sticky;top:33vh;top:max(220px,33svh);top:var(--mh,max(220px,33svh));z-index:4;display:flex;gap:6px;overflow-x:auto;padding:8px 12px;background:transparent;scrollbar-width:none}
+#chips{position:sticky;top:33vh;top:max(220px,33svh);top:var(--mh,max(220px,33svh));top:calc(var(--mh,max(220px,33svh)) + env(safe-area-inset-top));z-index:4;display:flex;gap:6px;overflow-x:auto;padding:8px 12px;background:transparent;scrollbar-width:none}
 body.mapsmall #chips{top:0}
 #chips::-webkit-scrollbar{display:none}
 .chip{flex:none;position:relative;border:1px solid var(--line);border-color:color-mix(in srgb,var(--ink) 14%,transparent);background:var(--bg);background:color-mix(in srgb,var(--bg) 90%,transparent);color:var(--ink);border-radius:999px;padding:4px 11px;font-size:14px;min-height:34px;display:flex;align-items:center;gap:6px;white-space:nowrap;box-shadow:0 1px 4px rgba(0,0,0,.12)}
@@ -292,6 +292,7 @@ body.gated{overflow:hidden}
  <div class="r1"><h1>아이슬란드 링로드</h1><div class="sync" id="sync"><i></i><span>불러오는 중</span></div></div>
  <div class="r2"><span>27.7.10–18 · 8박9일 · 4명</span><span class="upd" id="upd" hidden aria-label="일정 마지막 업데이트" title="일정 마지막 업데이트"></span></div>
 </header>
+<div id="sbar" aria-hidden="true"></div>
 <main class="app">
  <section id="mapwrap" aria-label="동선 지도">
   <div id="map"></div>
@@ -389,13 +390,6 @@ let map,geo=null,graph=null,routeLayer,arrowLayer,arrowLines=[],pinLayer,sortabl
 /* ---------- map ---------- */
 map=L.map('map',{zoomControl:false,dragging:true,attributionControl:false,minZoom:5,maxZoom:13,zoomSnap:.25,maxBounds:[[62.6,-26.5],[67.4,-11.5]]}).setView([64.9,-18.6],6);
 {const mw=$('#mapwrap'),fit=()=>document.documentElement.style.setProperty('--mh',mw.getBoundingClientRect().height+'px');fit();if(window.ResizeObserver)new ResizeObserver(fit).observe(mw);addEventListener('resize',fit);}
-/* 홈 화면 앱 상태바 색: 헤더가 보이면 헤더 색, 지도가 위에 붙으면 지도 색 (iOS는 위에 붙는 요소의 배경색을, 안드로이드는 theme-color를 씀) */
-{const mw=$('#mapwrap'),metas=[...document.querySelectorAll('meta[name="theme-color"]')];let last=null;
- const upd=()=>{const stuck=mw.getBoundingClientRect().top<1;if(stuck===last)return;last=stuck;mw.classList.toggle('stuck',stuck);
-  const c=getComputedStyle(document.documentElement).getPropertyValue(stuck?'--sea':'--bg').trim();if(c)metas.forEach(m=>m.setAttribute('content',c));};
- addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd();
- const again=()=>{last=null;upd()};try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',again)}catch(_){}
- if(window.MutationObserver)new MutationObserver(again).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});}
 new ResizeObserver(()=>map.invalidateSize()).observe(document.getElementById('mapwrap'));
 const baseLayer=L.layerGroup().addTo(map);
 routeLayer=L.layerGroup().addTo(map);arrowLayer=L.layerGroup().addTo(map);pinLayer=L.layerGroup().addTo(map);map.on('moveend',drawArrows);
