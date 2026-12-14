@@ -29,6 +29,8 @@ document.addEventListener('touchmove',e=>{if(e.touches.length>1&&!(e.target.clos
 [hidden]{display:none!important}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
+:root{--sab:env(safe-area-inset-bottom,0px)}
+html.lock,html.lock body{overflow:hidden}
 html,body{touch-action:pan-x pan-y}
 body{margin:0;padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right);-webkit-tap-highlight-color:transparent;background:var(--bg);color:var(--ink);font:16px/1.5 "IBM Plex Sans KR",system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow-x:clip}
 button,input,select,textarea{font:inherit;color:inherit}
@@ -72,7 +74,7 @@ body.mapsmall #chips{top:0}
 .chip i{border-radius:50%;background:var(--c)}
 .chip[aria-pressed=true]{background:var(--pri-soft);background:color-mix(in srgb,var(--pri) 16%,var(--bg));color:var(--pri-t);border-color:var(--pri);font-weight:700}
 @supports ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){.chip{background:color-mix(in srgb,var(--bg) 50%,transparent);-webkit-backdrop-filter:blur(10px) saturate(1.6);backdrop-filter:blur(10px) saturate(1.6)}.chip[aria-pressed=true]{background:color-mix(in srgb,var(--pri) 18%,color-mix(in srgb,var(--bg) 70%,transparent))}}
-#days{padding:12px 12px 120px;padding-bottom:calc(120px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:14px;touch-action:pan-y}
+#days{padding:12px 12px 120px;padding-bottom:calc(120px + var(--sab));display:flex;flex-direction:column;gap:14px;touch-action:pan-y}
 #days.drag{transition:none}
 .day{background:var(--card);border-radius:16px;padding:14px 12px 10px;border-top:5px solid var(--c)}
 .day header{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;align-items:start;padding:0 4px}
@@ -107,7 +109,7 @@ body.mapsmall #chips{top:0}
 .add{margin:8px 0 2px;width:100%;border:1px dashed var(--line);background:none;border-radius:12px;min-height:44px;color:var(--mute);font-size:15px}
 .foot details{margin-top:6px}.foot summary{cursor:pointer}.foot ul{margin:6px 0 0;padding-left:18px}
 .empty{padding:28px 16px;text-align:center;color:var(--mute)}
-.foot{font-size:13px;color:var(--mute);padding:0 16px 24px;padding-bottom:calc(24px + env(safe-area-inset-bottom))}
+.foot{font-size:13px;color:var(--mute);padding:0 16px 24px;padding-bottom:calc(24px + var(--sab))}
 /* prep */
 .ptitle{margin:2px 4px 0;font-size:19px;font-weight:700}
 .psub{margin:2px 4px 12px;font-size:14px;color:var(--mute)}
@@ -211,7 +213,7 @@ path.casing{stroke:var(--casing)}
 /* sheet */
 #scrim{position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:900;display:none}
 #scrim.on{display:block}
-#sheet,#psheet,#csheet,#lsheet{position:fixed;left:0;right:0;bottom:0;z-index:901;background:var(--bg);border-radius:18px 18px 0 0;max-height:86vh;max-height:86svh;overflow:auto;overscroll-behavior:contain;padding:0 16px 24px;padding:0 max(16px,env(safe-area-inset-right)) calc(24px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));transform:translateY(105%);transition:transform .22s;box-shadow:none}
+#sheet,#psheet,#csheet,#lsheet{position:fixed;left:0;right:0;bottom:0;z-index:901;background:var(--bg);border-radius:18px 18px 0 0;max-height:86vh;max-height:86svh;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;padding:0 16px 24px;padding:0 max(16px,env(safe-area-inset-right)) calc(24px + var(--sab)) max(16px,env(safe-area-inset-left));transform:translateY(105%);transition:transform .22s;box-shadow:none}
 #sheet.on,#psheet.on,#csheet.on,#lsheet.on{transform:none;box-shadow:0 -6px 24px rgba(0,0,0,.2)}
 #sheet .grab,#psheet .grab,#csheet .grab,#lsheet .grab{padding:10px 0 12px;cursor:grab;touch-action:none}
 #sheet .bar,#psheet .bar,#csheet .bar,#lsheet .bar{width:44px;height:5px;border-radius:3px;background:var(--mute);opacity:.5;margin:0 auto}
@@ -229,7 +231,7 @@ path.casing{stroke:var(--casing)}
 #sh-view .vg{font-size:13px;border:1px solid var(--line);border-radius:999px;padding:2px 9px}
 #sh-view .vm{font-size:16px;line-height:1.55;white-space:pre-wrap;margin:0 0 10px}
 #sh-view .vl{font-size:13px;color:var(--mute);margin:0 0 4px}
-#sh-view .acts,#psheet .acts,#csheet .acts,#lsheet .acts{position:sticky;bottom:0;display:flex;flex-direction:column;gap:8px;margin:12px -16px 0;padding:10px 16px max(14px,calc(10px + env(safe-area-inset-bottom)));background:var(--bg);border-top:1px solid var(--line)}
+#sh-view .acts,#psheet .acts,#csheet .acts,#lsheet .acts{position:sticky;bottom:0;display:flex;flex-direction:column;gap:8px;margin:12px -16px 0;padding:10px 16px max(14px,calc(10px + var(--sab)));background:var(--bg);border-top:1px solid var(--line)}
 #sh-view .acts .btn,#psheet .acts .btn,#csheet .acts .btn,#lsheet .acts .btn{width:100%;justify-content:center;min-height:50px;font-size:16px;border-radius:12px}
 #sheet label{display:block;font-size:13px;color:var(--mute);margin:10px 0 4px}
 #sheet input,#sheet select,#sheet textarea{width:100%;font-size:16px;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--card);min-height:44px}
@@ -244,7 +246,7 @@ path.casing{stroke:var(--casing)}
 #ptr{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 10px);z-index:960;width:38px;height:38px;margin-left:-19px;border-radius:50%;background:var(--bg);color:var(--pri);box-shadow:0 2px 8px rgba(0,0,0,.25);display:grid;place-items:center;font-size:20px;font-weight:700;opacity:0;transform:translateY(-60px);pointer-events:none}
 #ptr.go{transition:transform .2s,opacity .2s}#ptr.ready{background:var(--pri);color:var(--pri-ink)}
 #ptr.spin span{display:inline-block;animation:ptrspin .8s linear infinite}@keyframes ptrspin{to{transform:rotate(360deg)}}
-#toast{position:fixed;left:50%;bottom:max(20px,calc(env(safe-area-inset-bottom) + 12px));transform:translateX(-50%) translateY(140%);z-index:950;background:var(--ink);color:var(--bg);border-radius:12px;padding:10px 14px;font-size:15px;display:flex;gap:12px;align-items:center;max-width:calc(100% - 24px);visibility:hidden;transition:transform .2s,visibility 0s .2s}
+#toast{position:fixed;left:50%;bottom:max(20px,calc(var(--sab) + 12px));transform:translateX(-50%) translateY(140%);z-index:950;background:var(--ink);color:var(--bg);border-radius:12px;padding:10px 14px;font-size:15px;display:flex;gap:12px;align-items:center;max-width:calc(100% - 24px);visibility:hidden;transition:transform .2s,visibility 0s .2s}
 #toast.on{transform:translateX(-50%);visibility:visible;transition:transform .2s}
 #toast button{background:none;border:0;color:var(--acc);font-weight:700;min-height:36px}
 @media(min-width:900px){
@@ -1074,6 +1076,20 @@ function showUpd(at){const el=$('#upd'),d=new Date(at);if(!at||isNaN(d)){el.hidd
 renderAll();
 }
 </script>
+<script>/* 아래 안전 영역: env 값이 0으로 오는 아이폰 홈 화면 앱(홈 바 있는 기종)은 34px로 보정 */
+(()=>{const pr=document.createElement('div');pr.style.cssText='position:fixed;left:0;bottom:0;width:1px;height:0;visibility:hidden;padding-bottom:env(safe-area-inset-bottom,0px)';document.body.appendChild(pr);
+ const v=parseFloat(getComputedStyle(pr).paddingBottom)||0;pr.remove();
+ const ios=/iP(hone|od)/.test(navigator.userAgent),sa=navigator.standalone===true||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches);
+ const tall=Math.max(screen.width,screen.height)/Math.min(screen.width,screen.height)>2;
+ if(!v&&ios&&sa&&tall)document.documentElement.style.setProperty('--sab','34px');})();
+/* 시트가 열려 있으면 뒤 페이지가 같이 스크롤되지 않게 잠그고, 내용이 짧은 시트·어두운 배경을 끌어도 아무것도 안 움직이게 */
+(()=>{const sc=document.getElementById('scrim');if(!sc)return;const sync=()=>document.documentElement.classList.toggle('lock',sc.classList.contains('on'));
+ new MutationObserver(sync).observe(sc,{attributes:true,attributeFilter:['class']});sync();
+ let sy=0;document.addEventListener('touchstart',e=>{sy=e.touches[0]?e.touches[0].clientY:0},{passive:true});
+ document.addEventListener('touchmove',e=>{if(!sc.classList.contains('on'))return;const t=e.target;if(t===sc){e.preventDefault();return}
+  const sh=t.closest&&t.closest('#sheet,#psheet,#csheet,#lsheet');if(!sh){if(!(t.closest&&t.closest('#mapwrap')))e.preventDefault();return}
+  if(t.closest('.grab'))return;const dy=(e.touches[0]?e.touches[0].clientY:0)-sy;
+  if(sh.scrollHeight<=sh.clientHeight+1||(dy>0&&sh.scrollTop<=0)||(dy<0&&sh.scrollTop+sh.clientHeight>=sh.scrollHeight-1))e.preventDefault()},{passive:false});})();</script>
 <script>if('serviceWorker'in navigator&&/^https:/.test(location.protocol))addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{}));</script>
 <script>/* 홈 화면 앱(주소창 없음)에서만: 맨 위에서 아래로 당기면 새 버전 확인 후 페이지 전체 새로고침. 지도·시트·입력칸에서 시작한 손짓은 무시 */
 (()=>{const sa=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true;if(!sa)return;
