@@ -238,6 +238,9 @@ path.casing{stroke:var(--casing)}
 .btn.danger{color:var(--acc)}
 .btn:disabled{opacity:.45}
 .hint{font-size:13px;color:var(--mute);margin:6px 0 0}
+#ptr{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 10px);z-index:960;width:38px;height:38px;margin-left:-19px;border-radius:50%;background:var(--bg);color:var(--pri);box-shadow:0 2px 8px rgba(0,0,0,.25);display:grid;place-items:center;font-size:20px;font-weight:700;opacity:0;transform:translateY(-60px);pointer-events:none}
+#ptr.go{transition:transform .2s,opacity .2s}#ptr.ready{background:var(--pri);color:var(--pri-ink)}
+#ptr.spin span{display:inline-block;animation:ptrspin .8s linear infinite}@keyframes ptrspin{to{transform:rotate(360deg)}}
 #toast{position:fixed;left:50%;bottom:max(20px,calc(env(safe-area-inset-bottom) + 12px));transform:translateX(-50%) translateY(140%);z-index:950;background:var(--ink);color:var(--bg);border-radius:12px;padding:10px 14px;font-size:15px;display:flex;gap:12px;align-items:center;max-width:calc(100% - 24px);visibility:hidden;transition:transform .2s,visibility 0s .2s}
 #toast.on{transform:translateX(-50%);visibility:visible;transition:transform .2s}
 #toast button{background:none;border:0;color:var(--acc);font-weight:700;min-height:36px}
@@ -366,6 +369,7 @@ body.gated{overflow:hidden}
  <div class="acts"><button class="btn" id="ls-close" type="button">닫기</button></div>
 </div>
 <div id="cfm" role="alertdialog" aria-modal="true" aria-labelledby="cfm-t" aria-describedby="cfm-m" hidden><div class="cbox"><h3 id="cfm-t"></h3><p id="cfm-m"></p><div class="cfa"><button class="btn" id="cfm-no" type="button">취소</button><button class="btn del" id="cfm-yes" type="button">삭제</button></div></div></div>
+<div id="ptr" aria-hidden="true"><span>↻</span></div>
 <div id="toast" role="status"><span id="toast-t"></span><button id="toast-b" type="button" hidden>되돌리기</button></div>
 <div id="gate" hidden><form id="gate-form" autocomplete="off"><h2>아이슬란드 링로드</h2><p>일행 암호를 넣어 주세요. 한 번 넣으면 이 기기에서는 다시 묻지 않아요.</p>
  <input id="gate-in" type="password" autocomplete="current-password" enterkeyhint="go" aria-label="일행 암호" placeholder="암호"><p class="gmsg" id="gate-msg" role="status"></p>
@@ -1066,5 +1070,23 @@ renderAll();
 }
 </script>
 <script>if('serviceWorker'in navigator&&/^https:/.test(location.protocol))addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{}));</script>
+<script>/* 홈 화면 앱(주소창 없음)에서만: 맨 위에서 아래로 당기면 새 버전 확인 후 페이지 전체 새로고침. 지도·시트·입력칸에서 시작한 손짓은 무시 */
+(()=>{const sa=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true;if(!sa)return;
+ const el=document.getElementById('ptr'),TH=70,SKIP='#mapwrap,#sheet,#psheet,#csheet,#lsheet,#scrim,#cfm,#gate,#toast,input,textarea,select,[contenteditable]';
+ let y0=null,x0=0,d=0,on=false,busy=false;
+ const show=(p)=>{el.classList.remove('go');el.style.opacity=Math.min(1,p/TH);el.style.transform='translateY('+(Math.min(p,TH*1.3)-50)+'px) rotate('+(p*3)+'deg)';el.classList.toggle('ready',p>=TH)};
+ const hide=()=>{el.classList.add('go');el.classList.remove('ready');el.style.opacity=0;el.style.transform='translateY(-60px)'};
+ addEventListener('touchstart',e=>{if(busy||e.touches.length!==1||window.scrollY>0||e.target.closest(SKIP)||document.querySelector('#scrim.on')){y0=null;return}
+  y0=e.touches[0].clientY;x0=e.touches[0].clientX;d=0;on=false},{passive:true});
+ addEventListener('touchmove',e=>{if(y0==null)return;const t=e.touches[0],dy=t.clientY-y0,dx=t.clientX-x0;
+  if(!on){if(Math.abs(dx)>10&&Math.abs(dx)>dy){y0=null;return}if(dy>12&&dy>Math.abs(dx)*1.5&&window.scrollY<=0)on=true;else return}
+  d=Math.max(0,dy*.5);show(d)},{passive:true});
+ const end=()=>{if(y0==null)return;y0=null;if(!on)return;on=false;
+  if(d<TH){hide();return}
+  busy=true;el.classList.add('go','spin');el.classList.remove('ready');el.style.opacity=1;el.style.transform='translateY(10px)';
+  const upd=('serviceWorker'in navigator)?navigator.serviceWorker.getRegistration().then(r=>r&&r.update()).catch(()=>{}):Promise.resolve();
+  Promise.race([upd,new Promise(r=>setTimeout(r,2500))]).then(()=>location.reload())};
+ addEventListener('touchend',end,{passive:true});addEventListener('touchcancel',()=>{if(y0!=null){y0=null;on=false;hide()}},{passive:true});
+})();</script>
 </body>
 </html>
