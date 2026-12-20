@@ -865,9 +865,40 @@
    "rating": 3.4,
    "reviews": 180,
    "sum": "저가 셀프, 화장실 없음"
+  },
+  "kronan-fitjabraut": {
+   "kind": "mart",
+   "ko": "크로난 피티아르",
+   "og": "Krónan Fitjabraut",
+   "lat": 63.9813639,
+   "lng": -22.5444949,
+   "pid": "ChIJk-_v72UC1kgRZw94e8EyidI",
+   "hours": "8:00~21:00 (일요일 포함)",
+   "rating": 4.4,
+   "reviews": 670,
+   "sum": "공항에서 차로 약 9분, 샐러드바·즉석식품·스키르 종류 많음"
   }
  },
  "legs": [
+  {
+   "day": "0710",
+   "match": [
+    [
+     "합류",
+     "출발"
+    ]
+   ],
+   "items": [
+    {
+     "p": "kronan-fitjabraut",
+     "memo": "시트에 정한 장보기 곳"
+    },
+    {
+     "p": "orkan-fitjar",
+     "memo": "크로난 바로 근처, 출발 전 주유"
+    }
+   ]
+  },
   {
    "day": "0710",
    "match": [
@@ -886,7 +917,7 @@
    "items": [
     {
      "p": "bonus-borgarnes",
-     "memo": "Fitjar에서 장을 못 봤을 때 대안"
+     "memo": "크로난에서 장을 다 못 봤을 때 대안"
     },
     {
      "p": "netto-borgarnes"
