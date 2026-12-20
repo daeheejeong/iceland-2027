@@ -412,7 +412,7 @@ const COLORS=['#e8572a','#2b7bb9','#2f9e6b','#8e5cc9','#d43f86','#b98500','#1495
 const $=s=>document.querySelector(s);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const API=String((window.ICE_CONFIG||{}).API_URL||'').trim();
-const S={exp:new Map(),cview:'all',lists:null,apiErr:false,lastLoad:0,loadedE:false,loadedP:false,prep:new Map(),pgrp:null,pedit:null,days:new Map(),stops:new Map(),sel:'all',stop:null,db:null,ro:true,dragging:false,pending:false,loadedD:false,loadedS:false,sup:null,supOpen:new Set(),supSel:null};
+const S={exp:new Map(),cview:'all',lists:null,apiErr:false,lastLoad:0,loadedE:false,loadedP:false,prep:new Map(),pgrp:null,pedit:null,days:new Map(),stops:new Map(),sel:'all',stop:null,db:null,ro:true,dragging:false,pending:false,loadedD:false,loadedS:false,sup:null,supOpen:new Set(),supSel:null,via:null};
 let map,geo=null,graph=null,routeLayer,arrowLayer,arrowLines=[],pinLayer,supLayer,sortables=[],undo=null,pickFor=null;
 
 /* ---------- map ---------- */
@@ -493,8 +493,11 @@ const hasLoc=s=>typeof s.lat==='number'&&typeof s.lng==='number';
 function startOf(k){const ks=dayKeys(),i=ks.indexOf(k);for(let j=i-1;j>=0;j--){const l=stopsOf(ks[j]).filter(hasLoc);if(l.length){return l.filter(s=>s.kind==='stay').pop()||l[l.length-1]}}return null}
 function dayPath(k){const st=startOf(k),list=stopsOf(k).filter(hasLoc);const pts=(st?[st]:[]).concat(list);return {st,list,pts}}
 function dayRoute(k){const {pts}=dayPath(k);let line=[],t=0;for(let i=1;i<pts.length;i++){const r=route([pts[i-1].lat,pts[i-1].lng],[pts[i].lat,pts[i].lng]);line=line.concat(i===1?r.line:r.line.slice(1));t+=r.km}return {line,km:t}}
-function gmDir(k){const {pts}=dayPath(k);if(pts.length<2)return null;const f=s=>s.q?s.q:s.lat.toFixed(5)+','+s.lng.toFixed(5);const mid=pts.slice(1,-1).slice(0,9).map(f).join('|');
- return 'https://www.google.com/maps/dir/?api=1&origin='+encodeURIComponent(f(pts[0]))+'&destination='+encodeURIComponent(f(pts[pts.length-1]))+(mid?'&waypoints='+encodeURIComponent(mid):'')+'&travelmode=driving'}
+function gmDir(k){const {pts}=dayPath(k);if(pts.length<2)return null;const f=s=>s.q?s.q:s.lat.toFixed(5)+','+s.lng.toFixed(5);
+ /* data/routing.json 경유점: 구글맵 링크에만, 정한 장소 다음에 끼워 넣어요 */
+ const L=pts.map(f);((S.via&&S.via.via)||[]).filter(v=>v.day===k&&Array.isArray(v.points)).forEach(v=>{const i=pts.findIndex((s,j)=>j>0&&(v.after||[]).some(w=>String(s.name||'').includes(w)));if(i>0&&i<pts.length-1){const at=L.indexOf(f(pts[i]));L.splice(at+1,0,...v.points.map(String))}});
+ const mid=L.slice(1,-1).slice(0,9).join('|');
+ return 'https://www.google.com/maps/dir/?api=1&origin='+encodeURIComponent(L[0])+'&destination='+encodeURIComponent(L[L.length-1])+(mid?'&waypoints='+encodeURIComponent(mid):'')+'&travelmode=driving'}
 const gmPlace=s=>s.q?'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(s.q):null;
 const imgOk=s=>typeof s.img==='string'&&/^thumbs\/[a-z0-9_-]+\.jpg$/.test(s.img);
 const TAG={must:'꼭 가기',opt:'선택',booked:'예약 완료'};
@@ -1140,6 +1143,8 @@ fetch('data/itinerary.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return
  if(!API)setSync('ok','일정 보기');
  renderAll(true);
 }).catch(()=>{setSync('err','일정을 못 불러옴');$('#days').innerHTML='<div class="empty">일정을 불러오지 못했어요. 잠시 뒤 새로고침해 주세요.</div>'});
+/* 구글맵 경로 경유점(없어도 그대로) */
+fetch('data/routing.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{S.via=j;if(S.loadedD)renderDays()}).catch(()=>{});
 /* 주유소·마트 선택지(없어도 일정은 그대로) */
 fetch('data/supplies.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{S.sup=j;if(S.loadedD){renderDays();drawSups()}}).catch(()=>{});
 if(API){if(getPass()){setSync('','시트 불러오는 중');reloadSheet()}else showGate('')}
