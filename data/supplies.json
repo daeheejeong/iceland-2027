@@ -1122,8 +1122,7 @@
      "p": "kjorbudin-faskrudsfjordur"
     },
     {
-     "p": "kjorbudin-djupivogur",
-     "memo": "18시에 닫음"
+     "p": "kjorbudin-djupivogur"
     },
     {
      "p": "kaupfjelagid-breiddalsvik",
@@ -1173,11 +1172,11 @@
    "items": [
     {
      "p": "n1-hofn",
-     "memo": "출발 전 가득, 다음 주유는 약 130km 뒤 프레이스네스"
+     "memo": "다음 주유소까지 약 130km(프레이스네스), 여기서 가득"
     },
     {
      "p": "olis-hofn",
-     "memo": "평일 8시에 엶"
+     "memo": "다음 주유소까지 약 130km, 여기서 가득 · 평일 8시에 엶"
     }
    ]
   },
@@ -1232,12 +1231,10 @@
      "memo": "21시까지라 늦게 지나도 됨"
     },
     {
-     "p": "gvendarkjor",
-     "memo": "18시에 닫음"
+     "p": "gvendarkjor"
     },
     {
-     "p": "kjarval-klaustur",
-     "memo": "18시에 닫음"
+     "p": "kjarval-klaustur"
     }
    ]
   },
@@ -1301,11 +1298,11 @@
    "items": [
     {
      "p": "ob-landvegamot",
-     "memo": "26번 도로로 올라가는 길 위, 하이랜드엔 주유소 없음"
+     "memo": "하이랜드 전 마지막 주유 (26번 길 위)"
     },
     {
      "p": "n1-arnes",
-     "memo": "32번 도로로 갈 때"
+     "memo": "하이랜드 전 마지막 주유 (32번 길로 갈 때)"
     },
     {
      "p": "orkan-hella"
