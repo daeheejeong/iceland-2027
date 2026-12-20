@@ -494,8 +494,8 @@ function startOf(k){const ks=dayKeys(),i=ks.indexOf(k);for(let j=i-1;j>=0;j--){c
 function dayPath(k){const st=startOf(k),list=stopsOf(k).filter(hasLoc);const pts=(st?[st]:[]).concat(list);return {st,list,pts}}
 /* 앱 지도선만 구글맵이 잡는 길에 맞추는 경유점: data/mapvia.json(시트 동기화와 따로). 구글맵 경로 링크(gmDir)에는 넣지 않아요 */
 function dayHops(k){const {pts}=dayPath(k);const H=[];const vs=((S.mv&&S.mv.via)||[]).filter(v=>v.day===k&&Array.isArray(v.points));
- pts.forEach((s,i)=>{H.push({c:[s.lat,s.lng]});if(i===0||i===pts.length-1)return;const v=vs.find(v=>(v.after||[]).some(w=>String(s.name||'').includes(w)));if(!v)return;
-  v.points.forEach(q=>{if(Array.isArray(q)&&typeof q[0]==='number'&&typeof q[1]==='number')H.push({c:[q[0],q[1]]})});if(v.direct&&H.length)H[H.length-1].direct=true});return H}
+ pts.forEach((s,i)=>{H.push({c:[s.lat,s.lng]});if(i===pts.length-1)return;const v=vs.find(v=>(v.after||[]).some(w=>String(s.name||'').includes(w)));if(!v)return;
+  if(v.lead)H[H.length-1].direct=true;v.points.forEach(q=>{if(Array.isArray(q)&&typeof q[0]==='number'&&typeof q[1]==='number')H.push({c:[q[0],q[1]]})});if(v.direct&&H.length)H[H.length-1].direct=true});return H}
 function dayRoute(k){const H=dayHops(k);let line=[],t=0;for(let i=1;i<H.length;i++){const A=H[i-1].c,B=H[i].c;const r=H[i-1].direct?{line:[A,B],km:km(A,B)}:route(A,B);line=line.concat(i===1?r.line:r.line.slice(1));t+=r.km}return {line,km:t}}
 function gmDir(k){const {pts}=dayPath(k);if(pts.length<2)return null;const gq=((S.gq&&S.gq.q)||[]).filter(o=>o.day===k&&o.match&&typeof o.q==='string');const f=s=>{const o=gq.find(o=>String(s.name||'').includes(o.match));return o?o.q:s.q?s.q:s.lat.toFixed(5)+','+s.lng.toFixed(5)};const mid=pts.slice(1,-1).slice(0,9).map(f).join('|');
  return 'https://www.google.com/maps/dir/?api=1&origin='+encodeURIComponent(f(pts[0]))+'&destination='+encodeURIComponent(f(pts[pts.length-1]))+(mid?'&waypoints='+encodeURIComponent(mid):'')+'&travelmode=driving'}
