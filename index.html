@@ -119,6 +119,8 @@ body.mapsmall #chips{top:0}
 .sup .og{font-size:12px;color:var(--mute)}
 .sup .sh{font-size:13px;margin-top:3px;font-variant-numeric:tabular-nums}
 .sup .sm{font-size:13px;color:var(--mute);line-height:1.4}
+.sup .sm2{color:var(--ink)}
+.sup .sr{font-size:13px;font-weight:500;margin-top:2px;font-variant-numeric:tabular-nums}.sup .sr i{font-style:normal;color:#e0a100}.sup .sr small{font-size:12px;color:var(--mute);font-weight:400}
 .supgm{align-self:flex-start;display:inline-flex;align-items:center;min-height:36px;margin-top:8px;padding:0 12px;border-radius:9px;background:var(--pri-soft);color:var(--pri-t);font-size:13px;font-weight:500;text-decoration:none}
 .supnote{margin:0 12px 8px;font-size:12px;line-height:1.45;color:var(--mute)}
 .sortable-ghost{opacity:.35}
@@ -559,19 +561,22 @@ function supMap(){
   if(!hit&&l.fallback==='stay')hit=list.filter(s=>s.kind==='stay').pop()||null;
   if(!hit)hit=list.filter(s=>!hasLoc(s)&&s.kind!=='stay').pop()||list.filter(s=>s.kind==='stay').pop()||list[list.length-1];
   const arr=out.get(hit.id)||[];
-  (l.items||[]).forEach(it=>{const p=j.places[it.p];if(p&&typeof p.lat==='number'&&!arr.some(x=>x.key===it.p))arr.push({key:it.p,p,memo:it.memo||''})});
+  (l.items||[]).forEach(it=>{const p=j.places[it.p],kind=it.as||(p&&p.kind);if(p&&typeof p.lat==='number'&&!arr.some(x=>x.key===it.p&&x.kind===kind))arr.push({key:it.p,p,kind,memo:it.memo||''})});
   if(arr.length)out.set(hit.id,arr)});
  return out;
 }
 const gmSup=p=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(p.og||p.ko)+(p.pid?'&query_place_id='+encodeURIComponent(p.pid):'');
-function supHint(id,items){const n={fuel:0,mart:0};items.forEach(x=>{if(n[x.p.kind]!=null)n[x.p.kind]++});const open=S.supOpen.has(id);
+function supHint(id,items){const n={fuel:0,mart:0};items.forEach(x=>{if(n[x.kind]!=null)n[x.kind]++});const open=S.supOpen.has(id);
  return `<button class="suphint" type="button" data-sup="${esc(id)}" aria-expanded="${open}">${['fuel','mart'].filter(k=>n[k]).map(k=>`<span>${SUPK[k][0]} ${SUPK[k][1]} ${n[k]}</span>`).join('')}<em>${open?'선택지 접기':'선택지 보기'}</em></button>`}
 function supStrip(items){
- return `<div class="sups" role="list">${items.map(x=>{const p=x.p,k=SUPK[p.kind]||['📍',''];return `<div class="sup ${esc(p.kind)}${S.supSel===x.key?' on':''}" role="listitem" data-sp="${esc(x.key)}"><div class="st">
-  <span class="sk">${k[0]} ${k[1]}</span><b>${esc(p.ko)}</b>${p.og?`<span class="og" lang="is">${esc(p.og)}</span>`:''}
-  ${p.hours?`<span class="sh">${esc(p.hours)}</span>`:''}${x.memo?`<span class="sm">${esc(x.memo)}</span>`:''}</div>
+ const rk={};
+ return `<div class="sups" role="list">${items.map(x=>{const p=x.p,k=SUPK[x.kind]||['📍',''],r=rk[x.kind]=(rk[x.kind]||0)+1,mart=x.kind==='mart'&&p.kind!=='mart';
+  const rt=typeof p.rating==='number'?`<span class="sr"><i>★</i> ${p.rating.toFixed(1)}${p.reviews?` <small>(${Number(p.reviews).toLocaleString('ko-KR')})</small>`:''}</span>`:'';
+  return `<div class="sup ${esc(x.kind)}${S.supSel===x.key?' on':''}" role="listitem" data-sp="${esc(x.key)}"><div class="st">
+  <span class="sk">${k[0]} ${mart?'매점':k[1]} ${r}위</span><b>${esc(p.ko)}</b>${p.og?`<span class="og" lang="is">${esc(p.og)}</span>`:''}
+  ${rt}${p.hours?`<span class="sh">${esc(p.hours)}</span>`:''}${p.sum?`<span class="sm">${esc(p.sum)}</span>`:''}${x.memo?`<span class="sm sm2">${esc(x.memo)}</span>`:''}</div>
   <a class="supgm" href="${esc(gmSup(p))}" target="_blank" rel="noopener">구글맵</a></div>`}).join('')}</div>
-  <p class="supnote">가기로 정한 곳이 아니라 고를 수 있는 후보예요. 영업시간은 ${esc(S.sup.checked==='2026-12'?'2026년 12월':S.sup.checked||'')} 검색 기준이라 여름엔 다를 수 있어요.</p>`}
+  <p class="supnote">가기로 정한 곳이 아니라 고를 수 있는 후보예요. 종류별 추천 순서이고, 평점·한 줄 평은 구글 지도 검색 요약 기준이에요. 영업시간은 ${esc(S.sup.checked==='2026-12'?'2026년 12월':S.sup.checked||'')} 검색 기준이라 여름엔 다를 수 있어요.</p>`}
 
 /* ---------- render ---------- */
 function renderChips(){

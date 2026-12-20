@@ -1,5 +1,5 @@
 {
- "about": "이동 구간 주유소·마트 선택지. 가기로 정한 곳이 아니라 고를 수 있는 후보예요. 시트 동기화(itinerary.json)와 따로 관리해요. 영업시간은 2026년 12월 검색 기준이에요.",
+ "about": "이동 구간 주유소·마트 선택지. 가기로 정한 곳이 아니라 고를 수 있는 후보예요. 시트 동기화(itinerary.json)와 따로 관리해요. 구간마다 종류별로 추천 순서대로 적어요(경로 위, 24시간, 가격, 평점 기준). 평점·한 줄 평은 구글 지도 검색 요약, 영업시간은 2026년 12월 검색 기준이에요.",
  "checked": "2026-12",
  "places": {
   "bonus-borgarnes": {
@@ -9,7 +9,58 @@
    "lat": 64.5411062,
    "lng": -21.9093209,
    "pid": "ChIJxUpsdJnI1UgR5vzqc3BvCN4",
-   "hours": "9:00~20:00"
+   "hours": "9:00~20:00",
+   "rating": 4.4,
+   "reviews": 776,
+   "sum": "싸고 신선식품 많음, 셀프 계산"
+  },
+  "netto-borgarnes": {
+   "kind": "mart",
+   "ko": "네토 보르가르네스",
+   "og": "Nettó Borgarnes",
+   "lat": 64.5432113,
+   "lng": -21.9115737,
+   "pid": "ChIJoQkLXZnI1UgRAsod--sAw7Y",
+   "hours": "9:00~20:00",
+   "rating": 4.2,
+   "reviews": 682,
+   "sum": "빵·약국 있음, 조금 비싼 편"
+  },
+  "kjorbudin-grundarfjordur": {
+   "kind": "mart",
+   "ko": "쿄르부딘 그룬다르피외르뒤르",
+   "og": "Kjörbúðin Grundarfjörður",
+   "lat": 64.9252739,
+   "lng": -23.260155,
+   "pid": "ChIJ9c70TEd61UgRfteWJd-10Oo",
+   "hours": "평일 9:00~18:00, 토 10:00~17:00, 일 12:00~17:00",
+   "rating": 4.2,
+   "reviews": 288,
+   "sum": "키르큐펠 옆 마을 유일한 마트, 작지만 신선식품 괜찮음"
+  },
+  "orkan-borgarnes": {
+   "kind": "fuel",
+   "ko": "오르칸 보르가르네스",
+   "og": "Orkan Borgarnes",
+   "lat": 64.5435053,
+   "lng": -21.9088298,
+   "pid": "ChIJA4yNf5nI1UgRJusPgANR3c4",
+   "hours": "셀프 24시간",
+   "rating": 4.5,
+   "reviews": 60,
+   "sum": "저가 주유"
+  },
+  "olis-borgarnes": {
+   "kind": "fuel",
+   "ko": "올리스 보르가르네스",
+   "og": "Olís Borgarnes",
+   "lat": 64.5446498,
+   "lng": -21.9079354,
+   "pid": "ChIJRQFbJprI1UgR7U8CDraxdDU",
+   "hours": "24시간",
+   "rating": 4.2,
+   "reviews": 149,
+   "sum": "기름 싼 편, 매점·그릴"
   },
   "n1-borgarnes": {
    "kind": "fuel",
@@ -18,16 +69,22 @@
    "lat": 64.5439698,
    "lng": -21.9105739,
    "pid": "ChIJL09k1pvI1UgRGtnHoq-wLqI",
-   "hours": "셀프 24시간"
+   "hours": "셀프 24시간, 매점 8:00~22:00",
+   "rating": 4.2,
+   "reviews": 653,
+   "sum": "화장실 넓고 매점 큼"
   },
-  "kjorbudin-budardalur": {
-   "kind": "mart",
-   "ko": "쿄르부딘 부다르달뤼르",
-   "og": "Kjörbúðin Búðardalur",
-   "lat": 65.1079814,
-   "lng": -21.7627081,
-   "pid": "ChIJP-X60qP51EgRtFwkyvkphuo",
-   "hours": "주말 10:00~19:00"
+  "orkan-grundarfjordur": {
+   "kind": "fuel",
+   "ko": "오르칸 그룬다르피외르뒤르",
+   "og": "Orkan Grundarfjörður",
+   "lat": 64.9215354,
+   "lng": -23.2466577,
+   "pid": "ChIJi47r8Vy200gR2bNfPhiZvqE",
+   "hours": "셀프 24시간",
+   "rating": 4.4,
+   "reviews": 50,
+   "sum": "해외 카드가 PIN 없이 결제됐다는 후기"
   },
   "n1-stadarskali": {
    "kind": "fuel",
@@ -36,7 +93,34 @@
    "lat": 65.1445299,
    "lng": -21.0842299,
    "pid": "ChIJBdzbCDSL1EgRju7RSNVxm1o",
-   "hours": "셀프 24시간"
+   "hours": "셀프 24시간",
+   "rating": 4.1,
+   "reviews": 138,
+   "sum": "큰 휴게소, 매점·카페"
+  },
+  "n1-budardalur": {
+   "kind": "fuel",
+   "ko": "N1 부다르달뤼르",
+   "og": "N1 Búðardalur",
+   "lat": 65.1077791,
+   "lng": -21.7636531,
+   "pid": "ChIJMeoPKaL51EgRLzjlPNpy5us",
+   "hours": "셀프 24시간",
+   "rating": 4.1,
+   "reviews": 78,
+   "sum": "해외 카드는 PIN 필요"
+  },
+  "kjorbudin-budardalur": {
+   "kind": "mart",
+   "ko": "쿄르부딘 부다르달뤼르",
+   "og": "Kjörbúðin Búðardalur",
+   "lat": 65.1079814,
+   "lng": -21.7627081,
+   "pid": "ChIJP-X60qP51EgRtFwkyvkphuo",
+   "hours": "주말 10:00~19:00",
+   "rating": 4.0,
+   "reviews": 81,
+   "sum": "작은 마트, 일부 비쌈"
   },
   "n1-blonduos": {
    "kind": "fuel",
@@ -45,7 +129,58 @@
    "lat": 65.660107,
    "lng": -20.2759366,
    "pid": "ChIJxzlpFgBB00gRJ2Rkovoxvss",
-   "hours": "셀프 24시간"
+   "hours": "셀프 24시간",
+   "rating": 4.5,
+   "reviews": 22,
+   "sum": "매점·서브웨이"
+  },
+  "olis-varmahlid": {
+   "kind": "fuel",
+   "ko": "올리스 바르마흘리드",
+   "og": "Olís Varmahlíð",
+   "lat": 65.5535224,
+   "lng": -19.4464756,
+   "pid": "ChIJ125uxfMF00gRpiuHJm01_TI",
+   "hours": "9:00~22:30",
+   "rating": 4.2,
+   "reviews": 400,
+   "sum": "매점에 식료품 많고 그릴, 깨끗함"
+  },
+  "ob-blonduos": {
+   "kind": "fuel",
+   "ko": "ÓB 블뢴뒤오스",
+   "og": "ÓB Blönduós",
+   "lat": 65.6562809,
+   "lng": -20.2848408,
+   "pid": "ChIJKagpbftB00gRs903kMLeQRM",
+   "hours": "셀프 24시간",
+   "rating": 4.0,
+   "reviews": 45,
+   "sum": "저가, 가끔 기계 문제 후기"
+  },
+  "orkan-hvammstangi": {
+   "kind": "fuel",
+   "ko": "오르칸 흐밤스탕기",
+   "og": "Orkan Hvammstangi",
+   "lat": 65.3919658,
+   "lng": -20.9373939,
+   "pid": "ChIJvZj7mm6b1EgRJHT7P0fdqIk",
+   "hours": "셀프 24시간",
+   "rating": 4.0,
+   "reviews": 102,
+   "sum": "저가, 1번 도로에서 6km 들어감, 일부 카드 안 됨"
+  },
+  "kjorbudin-blonduos": {
+   "kind": "mart",
+   "ko": "쿄르부딘 블뢴뒤오스",
+   "og": "Kjörbúðin Blönduós",
+   "lat": 65.6598849,
+   "lng": -20.2842764,
+   "pid": "ChIJxQ11JuVB00gR2s9n4JaNWck",
+   "hours": "주말 10:00~17:00",
+   "rating": 4.2,
+   "reviews": 109,
+   "sum": "신선식품 괜찮음"
   },
   "kronan-akureyri": {
    "kind": "mart",
@@ -54,7 +189,10 @@
    "lat": 65.6890699,
    "lng": -18.0986888,
    "pid": "ChIJM3h-lfKP0kgR1GiaRI_9MYM",
-   "hours": "8:00~21:00 (일요일 포함)"
+   "hours": "8:00~21:00 (일요일 포함)",
+   "rating": 4.6,
+   "reviews": 287,
+   "sum": "넓고 신선식품 좋음"
   },
   "bonus-akureyri": {
    "kind": "mart",
@@ -63,16 +201,58 @@
    "lat": 65.6919943,
    "lng": -18.1089312,
    "pid": "ChIJUS3HHKaP0kgRuaUTRDALlcU",
-   "hours": "9:00~20:00"
+   "hours": "9:00~20:00",
+   "rating": 4.5,
+   "reviews": 831,
+   "sum": "이 지역에서 가장 싼 편"
+  },
+  "netto-akureyri": {
+   "kind": "mart",
+   "ko": "네토 아쿠레이리",
+   "og": "Nettó Akureyri",
+   "lat": 65.6870387,
+   "lng": -18.1036859,
+   "pid": "ChIJ7bogHQiP0kgRXOi35-Dh-1w",
+   "hours": "9:00~20:00",
+   "rating": 4.4,
+   "reviews": 525,
+   "sum": "깨끗하고 상품 고름"
   },
   "orkan-akureyri": {
    "kind": "fuel",
    "ko": "오르칸 아쿠레이리",
-   "og": "Orkan Akureyri",
+   "og": "Orkan Akureyri (Mýrarvegur)",
    "lat": 65.6796484,
    "lng": -18.1083128,
    "pid": "ChIJKWnkPwSP0kgR2ti5tAZ3ND4",
-   "hours": "셀프 24시간"
+   "hours": "셀프 24시간",
+   "rating": 4.3,
+   "reviews": 24,
+   "sum": "시내에서 가장 싼 편"
+  },
+  "n1-leiruvegur": {
+   "kind": "fuel",
+   "ko": "N1 레이루베귀르",
+   "og": "N1 Leiruvegur",
+   "lat": 65.6698166,
+   "lng": -18.0806081,
+   "pid": "ChIJIwxm6xaP0kgR-e502tQfljA",
+   "hours": "셀프 24시간, 매점 주말 8:00~20:00",
+   "rating": 4.4,
+   "reviews": 179,
+   "sum": "고다포스 방향 출구 쪽"
+  },
+  "n1-fossholl": {
+   "kind": "fuel",
+   "ko": "N1 포스홀",
+   "og": "N1 Fosshóll",
+   "lat": 65.6862178,
+   "lng": -17.5389188,
+   "pid": "ChIJkd-2l2h-zUgRkSTecn16S8g",
+   "hours": "셀프 24시간",
+   "rating": 3.4,
+   "reviews": 35,
+   "sum": "고다포스 바로 옆, 넓은 구간에 유일"
   },
   "orkan-skutustadir": {
    "kind": "fuel",
@@ -81,7 +261,10 @@
    "lat": 65.5673723,
    "lng": -17.0362426,
    "pid": "ChIJHzpc3mKbzUgRVthHBb_Xjkg",
-   "hours": "셀프 24시간"
+   "hours": "셀프 24시간",
+   "rating": 4.0,
+   "reviews": 52,
+   "sum": "저가, 미바튼 N1은 폐업"
   },
   "krambudin-reykjahlid": {
    "kind": "mart",
@@ -90,7 +273,10 @@
    "lat": 65.6417062,
    "lng": -16.9106404,
    "pid": "ChIJL2qael2ezUgRBXqIqmFePCw",
-   "hours": "평일 9:00~18:00, 주말 10:00~18:00"
+   "hours": "평일 9:00~18:00, 주말 10:00~18:00",
+   "rating": 3.9,
+   "reviews": 364,
+   "sum": "미바튼 유일한 마트, 날파리 많다는 후기"
   },
   "orkan-modrudalur": {
    "kind": "fuel",
@@ -99,16 +285,10 @@
    "lat": 65.437547,
    "lng": -15.9120989,
    "pid": "ChIJqX-KtT21zUgRmlc8FDIIvPg",
-   "hours": "셀프 24시간"
-  },
-  "netto-egilsstadir": {
-   "kind": "mart",
-   "ko": "네토 에일스타디르",
-   "og": "Nettó Egilsstaðir",
-   "lat": 65.2604257,
-   "lng": -14.4067649,
-   "pid": "ChIJ-aL2ZH4DzEgRFbok_JrKx_w",
-   "hours": "8:00~20:00"
+   "hours": "셀프 24시간",
+   "rating": 4.5,
+   "reviews": 23,
+   "sum": "약 165km 구간에 유일, 호스가 짧음"
   },
   "bonus-egilsstadir": {
    "kind": "mart",
@@ -117,7 +297,22 @@
    "lat": 65.2634206,
    "lng": -14.4050197,
    "pid": "ChIJE4kY0YEEzEgRWkejItL5lKU",
-   "hours": "10:00~20:00"
+   "hours": "10:00~20:00",
+   "rating": 4.4,
+   "reviews": 1075,
+   "sum": "싸고 채소·고기 다양"
+  },
+  "netto-egilsstadir": {
+   "kind": "mart",
+   "ko": "네토 에일스타디르",
+   "og": "Nettó Egilsstaðir",
+   "lat": 65.2604257,
+   "lng": -14.4067649,
+   "pid": "ChIJ-aL2ZH4DzEgRFbok_JrKx_w",
+   "hours": "8:00~20:00",
+   "rating": 4.2,
+   "reviews": 732,
+   "sum": "빵·약국, 조금 비싼 편"
   },
   "orkan-egilsstadir": {
    "kind": "fuel",
@@ -126,7 +321,22 @@
    "lat": 65.2607222,
    "lng": -14.398272,
    "pid": "ChIJKykMdX8DzEgRwjnh41Rz7sM",
-   "hours": "셀프 24시간"
+   "hours": "셀프 24시간",
+   "rating": 4.2,
+   "reviews": 87,
+   "sum": "저가, 카드 결제 쉬움"
+  },
+  "n1-egilsstadir": {
+   "kind": "fuel",
+   "ko": "N1 에일스타디르",
+   "og": "N1 Egilsstaðir",
+   "lat": 65.2605124,
+   "lng": -14.4078011,
+   "pid": "ChIJC-qwB1YDzEgR1_SppdMiZtc",
+   "hours": "셀프 24시간, 매점 8:00~22:00",
+   "rating": 4.5,
+   "reviews": 25,
+   "sum": "직원 친절, 세차 무료"
   }
  },
  "legs": [
@@ -151,8 +361,22 @@
      "memo": "Fitjar에서 장을 못 봤을 때 대안"
     },
     {
-     "p": "n1-borgarnes",
-     "memo": "점심 먹은 곳 바로 옆"
+     "p": "netto-borgarnes"
+    },
+    {
+     "p": "kjorbudin-grundarfjordur"
+    },
+    {
+     "p": "orkan-borgarnes"
+    },
+    {
+     "p": "olis-borgarnes"
+    },
+    {
+     "p": "n1-borgarnes"
+    },
+    {
+     "p": "orkan-grundarfjordur"
     }
    ]
   },
@@ -170,12 +394,16 @@
    ],
    "items": [
     {
-     "p": "kjorbudin-budardalur",
+     "p": "n1-stadarskali",
+     "memo": "숙소 10분 전"
+    },
+    {
+     "p": "n1-budardalur",
      "memo": "부다르달뤼르를 지나는 길로 갈 때만"
     },
     {
-     "p": "n1-stadarskali",
-     "memo": "숙소 10분 전"
+     "p": "kjorbudin-budardalur",
+     "memo": "부다르달뤼르를 지나는 길로 갈 때만"
     }
    ]
   },
@@ -198,8 +426,38 @@
      "memo": "출발 직후 주유 추천"
     },
     {
-     "p": "n1-blonduos"
+     "p": "n1-blonduos",
+     "memo": "1번 도로 바로 옆"
     },
+    {
+     "p": "olis-varmahlid"
+    },
+    {
+     "p": "ob-blonduos"
+    },
+    {
+     "p": "orkan-hvammstangi"
+    },
+    {
+     "p": "kjorbudin-blonduos"
+    },
+    {
+     "p": "olis-varmahlid",
+     "as": "mart"
+    }
+   ]
+  },
+  {
+   "day": "0711",
+   "match": [
+    [
+     "아쿠레이리"
+    ],
+    [
+     "점심"
+    ]
+   ],
+   "items": [
     {
      "p": "kronan-akureyri",
      "memo": "7/12 저녁까지 먹을 것 보충 추천"
@@ -208,16 +466,38 @@
      "p": "bonus-akureyri"
     },
     {
-     "p": "orkan-akureyri",
-     "memo": "시내에서 싼 편"
+     "p": "netto-akureyri"
     },
     {
+     "p": "orkan-akureyri"
+    },
+    {
+     "p": "n1-leiruvegur"
+    },
+    {
+     "p": "n1-fossholl"
+    }
+   ]
+  },
+  {
+   "day": "0711",
+   "match": [
+    [
+     "스퉁"
+    ],
+    [
+     "Stöng"
+    ]
+   ],
+   "fallback": "stay",
+   "items": [
+    {
      "p": "orkan-skutustadir",
-     "memo": "미바튼 N1은 폐업, 다음 날 대비 가득"
+     "memo": "다음 날 대비 가득"
     },
     {
      "p": "krambudin-reykjahlid",
-     "memo": "미바튼 유일한 마트"
+     "memo": "일요일 10:00~18:00"
     }
    ]
   },
@@ -234,12 +514,12 @@
    ],
    "items": [
     {
-     "p": "krambudin-reykjahlid",
-     "memo": "동쪽 가기 전 마지막 가게"
+     "p": "orkan-modrudalur",
+     "memo": "미바튼~에일스타디르 사이 유일한 주유소"
     },
     {
-     "p": "orkan-modrudalur",
-     "memo": "미바튼~에일스타디르 약 165km 사이 유일한 주유소"
+     "p": "krambudin-reykjahlid",
+     "memo": "동쪽 가기 전 마지막 가게"
     }
    ]
   },
@@ -256,13 +536,16 @@
    "fallback": "stay",
    "items": [
     {
-     "p": "netto-egilsstadir"
-    },
-    {
      "p": "bonus-egilsstadir"
     },
     {
+     "p": "netto-egilsstadir"
+    },
+    {
      "p": "orkan-egilsstadir"
+    },
+    {
+     "p": "n1-egilsstadir"
     }
    ]
   }
