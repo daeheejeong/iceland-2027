@@ -1,0 +1,270 @@
+{
+ "about": "이동 구간 주유소·마트 선택지. 가기로 정한 곳이 아니라 고를 수 있는 후보예요. 시트 동기화(itinerary.json)와 따로 관리해요. 영업시간은 2026년 12월 검색 기준이에요.",
+ "checked": "2026-12",
+ "places": {
+  "bonus-borgarnes": {
+   "kind": "mart",
+   "ko": "보누스 보르가르네스",
+   "og": "Bónus Borgarnes",
+   "lat": 64.5411062,
+   "lng": -21.9093209,
+   "pid": "ChIJxUpsdJnI1UgR5vzqc3BvCN4",
+   "hours": "9:00~20:00"
+  },
+  "n1-borgarnes": {
+   "kind": "fuel",
+   "ko": "N1 보르가르네스",
+   "og": "N1 Borgarnes",
+   "lat": 64.5439698,
+   "lng": -21.9105739,
+   "pid": "ChIJL09k1pvI1UgRGtnHoq-wLqI",
+   "hours": "셀프 24시간"
+  },
+  "kjorbudin-budardalur": {
+   "kind": "mart",
+   "ko": "쿄르부딘 부다르달뤼르",
+   "og": "Kjörbúðin Búðardalur",
+   "lat": 65.1079814,
+   "lng": -21.7627081,
+   "pid": "ChIJP-X60qP51EgRtFwkyvkphuo",
+   "hours": "주말 10:00~19:00"
+  },
+  "n1-stadarskali": {
+   "kind": "fuel",
+   "ko": "N1 스타다르스캘리",
+   "og": "N1 Staðarskáli",
+   "lat": 65.1445299,
+   "lng": -21.0842299,
+   "pid": "ChIJBdzbCDSL1EgRju7RSNVxm1o",
+   "hours": "셀프 24시간"
+  },
+  "n1-blonduos": {
+   "kind": "fuel",
+   "ko": "N1 블뢴뒤오스",
+   "og": "N1 Blönduós",
+   "lat": 65.660107,
+   "lng": -20.2759366,
+   "pid": "ChIJxzlpFgBB00gRJ2Rkovoxvss",
+   "hours": "셀프 24시간"
+  },
+  "kronan-akureyri": {
+   "kind": "mart",
+   "ko": "크로난 아쿠레이리",
+   "og": "Krónan Akureyri",
+   "lat": 65.6890699,
+   "lng": -18.0986888,
+   "pid": "ChIJM3h-lfKP0kgR1GiaRI_9MYM",
+   "hours": "8:00~21:00 (일요일 포함)"
+  },
+  "bonus-akureyri": {
+   "kind": "mart",
+   "ko": "보누스 아쿠레이리",
+   "og": "Bónus Akureyri",
+   "lat": 65.6919943,
+   "lng": -18.1089312,
+   "pid": "ChIJUS3HHKaP0kgRuaUTRDALlcU",
+   "hours": "9:00~20:00"
+  },
+  "orkan-akureyri": {
+   "kind": "fuel",
+   "ko": "오르칸 아쿠레이리",
+   "og": "Orkan Akureyri",
+   "lat": 65.6796484,
+   "lng": -18.1083128,
+   "pid": "ChIJKWnkPwSP0kgR2ti5tAZ3ND4",
+   "hours": "셀프 24시간"
+  },
+  "orkan-skutustadir": {
+   "kind": "fuel",
+   "ko": "오르칸 스쿠투스타디르",
+   "og": "Orkan Skútustaðir",
+   "lat": 65.5673723,
+   "lng": -17.0362426,
+   "pid": "ChIJHzpc3mKbzUgRVthHBb_Xjkg",
+   "hours": "셀프 24시간"
+  },
+  "krambudin-reykjahlid": {
+   "kind": "mart",
+   "ko": "크람부딘 레이캬흘리드",
+   "og": "Krambúðin Reykjahlíð",
+   "lat": 65.6417062,
+   "lng": -16.9106404,
+   "pid": "ChIJL2qael2ezUgRBXqIqmFePCw",
+   "hours": "평일 9:00~18:00, 주말 10:00~18:00"
+  },
+  "orkan-modrudalur": {
+   "kind": "fuel",
+   "ko": "오르칸 뫼드루달뤼르",
+   "og": "Orkan Möðrudalur",
+   "lat": 65.437547,
+   "lng": -15.9120989,
+   "pid": "ChIJqX-KtT21zUgRmlc8FDIIvPg",
+   "hours": "셀프 24시간"
+  },
+  "netto-egilsstadir": {
+   "kind": "mart",
+   "ko": "네토 에일스타디르",
+   "og": "Nettó Egilsstaðir",
+   "lat": 65.2604257,
+   "lng": -14.4067649,
+   "pid": "ChIJ-aL2ZH4DzEgRFbok_JrKx_w",
+   "hours": "8:00~20:00"
+  },
+  "bonus-egilsstadir": {
+   "kind": "mart",
+   "ko": "보누스 에일스타디르",
+   "og": "Bónus Egilsstaðir",
+   "lat": 65.2634206,
+   "lng": -14.4050197,
+   "pid": "ChIJE4kY0YEEzEgRWkejItL5lKU",
+   "hours": "10:00~20:00"
+  },
+  "orkan-egilsstadir": {
+   "kind": "fuel",
+   "ko": "오르칸 에일스타디르",
+   "og": "Orkan Egilsstaðir",
+   "lat": 65.2607222,
+   "lng": -14.398272,
+   "pid": "ChIJKykMdX8DzEgRwjnh41Rz7sM",
+   "hours": "셀프 24시간"
+  }
+ },
+ "legs": [
+  {
+   "day": "0710",
+   "match": [
+    [
+     "중간 휴식"
+    ],
+    [
+     "키르큐펠",
+     "방향"
+    ],
+    [
+     "키르큐펠",
+     "이동"
+    ]
+   ],
+   "items": [
+    {
+     "p": "bonus-borgarnes",
+     "memo": "Fitjar에서 장을 못 봤을 때 대안"
+    },
+    {
+     "p": "n1-borgarnes",
+     "memo": "점심 먹은 곳 바로 옆"
+    }
+   ]
+  },
+  {
+   "day": "0710",
+   "match": [
+    [
+     "숙소",
+     "이동"
+    ],
+    [
+     "Borðeyri",
+     "이동"
+    ]
+   ],
+   "items": [
+    {
+     "p": "kjorbudin-budardalur",
+     "memo": "부다르달뤼르를 지나는 길로 갈 때만"
+    },
+    {
+     "p": "n1-stadarskali",
+     "memo": "숙소 10분 전"
+    }
+   ]
+  },
+  {
+   "day": "0711",
+   "match": [
+    [
+     "중간 휴식"
+    ],
+    [
+     "주유"
+    ],
+    [
+     "북부 이동"
+    ]
+   ],
+   "items": [
+    {
+     "p": "n1-stadarskali",
+     "memo": "출발 직후 주유 추천"
+    },
+    {
+     "p": "n1-blonduos"
+    },
+    {
+     "p": "kronan-akureyri",
+     "memo": "7/12 저녁까지 먹을 것 보충 추천"
+    },
+    {
+     "p": "bonus-akureyri"
+    },
+    {
+     "p": "orkan-akureyri",
+     "memo": "시내에서 싼 편"
+    },
+    {
+     "p": "orkan-skutustadir",
+     "memo": "미바튼 N1은 폐업, 다음 날 대비 가득"
+    },
+    {
+     "p": "krambudin-reykjahlid",
+     "memo": "미바튼 유일한 마트"
+    }
+   ]
+  },
+  {
+   "day": "0712",
+   "match": [
+    [
+     "점심",
+     "동부"
+    ],
+    [
+     "동부 이동"
+    ]
+   ],
+   "items": [
+    {
+     "p": "krambudin-reykjahlid",
+     "memo": "동쪽 가기 전 마지막 가게"
+    },
+    {
+     "p": "orkan-modrudalur",
+     "memo": "미바튼~에일스타디르 약 165km 사이 유일한 주유소"
+    }
+   ]
+  },
+  {
+   "day": "0712",
+   "match": [
+    [
+     "에일스타디르"
+    ],
+    [
+     "장보기"
+    ]
+   ],
+   "fallback": "stay",
+   "items": [
+    {
+     "p": "netto-egilsstadir"
+    },
+    {
+     "p": "bonus-egilsstadir"
+    },
+    {
+     "p": "orkan-egilsstadir"
+    }
+   ]
+  }
+ ]
+}

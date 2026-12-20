@@ -104,6 +104,23 @@ body.mapsmall #chips{top:0}
 .tag{font-size:12px;font-weight:500;padding:1px 7px;border-radius:6px;background:var(--line);color:var(--ink)}
 .tag.must{background:var(--acc);color:#fff}.tag.booked{background:#2f9e6b;color:#fff}
 .txt .nt{display:block;margin:2px 0 0;font-size:14px;color:var(--mute);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.sw{flex:1;min-width:0;display:flex;flex-direction:column}
+.suphint{display:flex;align-items:center;flex-wrap:wrap;gap:2px 10px;width:100%;border:0;border-top:1px dashed var(--line);background:none;padding:6px 12px;min-height:38px;font-size:13px;color:var(--mute);text-align:left}
+.suphint span{white-space:nowrap}
+.suphint em{margin-left:auto;font-style:normal;font-weight:500;color:var(--pri-t);white-space:nowrap}
+.suphint:active{background:var(--card)}
+.sups{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding:0 12px;padding:2px 12px 6px;touch-action:pan-x pan-y;overscroll-behavior-x:contain;scrollbar-width:none}
+.sups::-webkit-scrollbar{display:none}
+.sup{flex:0 0 auto;width:min(214px,64vw);scroll-snap-align:start;display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px 11px 10px;cursor:pointer}
+.sup.on{border-color:var(--c);box-shadow:0 0 0 1px var(--c) inset}
+.sup .st{flex:1;display:flex;flex-direction:column;gap:1px}
+.sup .sk{font-size:12px;font-weight:700;color:var(--mute)}
+.sup b{font-size:15px;font-weight:700;line-height:1.3}
+.sup .og{font-size:12px;color:var(--mute)}
+.sup .sh{font-size:13px;margin-top:3px;font-variant-numeric:tabular-nums}
+.sup .sm{font-size:13px;color:var(--mute);line-height:1.4}
+.supgm{align-self:flex-start;display:inline-flex;align-items:center;min-height:36px;margin-top:8px;padding:0 12px;border-radius:9px;background:var(--pri-soft);color:var(--pri-t);font-size:13px;font-weight:500;text-decoration:none}
+.supnote{margin:0 12px 8px;font-size:12px;line-height:1.45;color:var(--mute)}
 .sortable-ghost{opacity:.35}
 .sortable-chosen .stop,.stop.sortable-chosen{box-shadow:0 6px 18px rgba(0,0,0,.18)}
 .add{margin:8px 0 2px;width:100%;border:1px dashed var(--line);background:none;border-radius:12px;min-height:44px;color:var(--mute);font-size:15px}
@@ -141,6 +158,10 @@ body.mapsmall #chips{top:0}
 .pin.sel{width:34px;height:34px;box-shadow:0 0 0 4px rgba(232,87,42,.35),0 1px 4px rgba(0,0,0,.35)}
 .dothit{width:28px;height:28px;display:grid;place-items:center}
 .dotpin{width:12px;height:12px;border-radius:50%;background:var(--c);border:2px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,.35)}
+.sphit{width:24px;height:24px;display:grid;place-items:center}
+.sp{width:16px;height:16px;border-radius:50%;background:var(--bg);border:1px solid color-mix(in srgb,var(--ink) 35%,transparent);box-shadow:0 1px 2px rgba(0,0,0,.25);display:grid;place-items:center;font-size:9px;line-height:1;opacity:.85}
+.sp.mart{border-radius:5px}
+.sp.on{width:22px;height:22px;font-size:12px;opacity:1;border:2px solid var(--c)}
 .lbl{background:var(--bg);color:var(--ink);border:0;border-radius:6px;padding:2px 6px;font:500 12px/1.3 "IBM Plex Sans KR",sans-serif;box-shadow:0 1px 3px rgba(0,0,0,.25)}
 .leaflet-tooltip.lbl:before{display:none}
 path.land{fill:var(--land);fill-opacity:1;stroke:var(--landline);stroke-width:1}
@@ -389,8 +410,8 @@ const COLORS=['#e8572a','#2b7bb9','#2f9e6b','#8e5cc9','#d43f86','#b98500','#1495
 const $=s=>document.querySelector(s);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const API=String((window.ICE_CONFIG||{}).API_URL||'').trim();
-const S={exp:new Map(),cview:'all',lists:null,apiErr:false,lastLoad:0,loadedE:false,loadedP:false,prep:new Map(),pgrp:null,pedit:null,days:new Map(),stops:new Map(),sel:'all',stop:null,db:null,ro:true,dragging:false,pending:false,loadedD:false,loadedS:false};
-let map,geo=null,graph=null,routeLayer,arrowLayer,arrowLines=[],pinLayer,sortables=[],undo=null,pickFor=null;
+const S={exp:new Map(),cview:'all',lists:null,apiErr:false,lastLoad:0,loadedE:false,loadedP:false,prep:new Map(),pgrp:null,pedit:null,days:new Map(),stops:new Map(),sel:'all',stop:null,db:null,ro:true,dragging:false,pending:false,loadedD:false,loadedS:false,sup:null,supOpen:new Set(),supSel:null};
+let map,geo=null,graph=null,routeLayer,arrowLayer,arrowLines=[],pinLayer,supLayer,sortables=[],undo=null,pickFor=null;
 
 /* ---------- map ---------- */
 map=L.map('map',{zoomControl:false,dragging:true,attributionControl:false,minZoom:5,maxZoom:13,zoomSnap:.25,maxBounds:[[62.6,-26.5],[67.4,-11.5]]}).setView([64.9,-18.6],6);
@@ -405,7 +426,7 @@ map=L.map('map',{zoomControl:false,dragging:true,attributionControl:false,minZoo
  if(window.MutationObserver)new MutationObserver(again).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});}
 new ResizeObserver(()=>map.invalidateSize()).observe(document.getElementById('mapwrap'));
 const baseLayer=L.layerGroup().addTo(map);
-routeLayer=L.layerGroup().addTo(map);arrowLayer=L.layerGroup().addTo(map);pinLayer=L.layerGroup().addTo(map);map.on('moveend',drawArrows);
+routeLayer=L.layerGroup().addTo(map);arrowLayer=L.layerGroup().addTo(map);supLayer=L.layerGroup().addTo(map);pinLayer=L.layerGroup().addTo(map);map.on('moveend',drawArrows);
 fetch('geo.json').then(r=>r.json()).then(g=>{
  geo=g;
  const poly=(rings,cls)=>L.polygon(rings.map(r=>r.map(p=>[p[1],p[0]])),{className:cls,interactive:false,smoothFactor:1});
@@ -528,6 +549,29 @@ function placeInfo(name,tag){
 /* 시트 원문을 옮길 때 붙던 "시트:" 머리말은 화면에 보이지 않게 */
 function cleanNote(n){return String(n||'').replace(/^\s*시트\s*:\s*/,'').trim()}
 function numbering(k){const m=new Map();let n=0;stopsOf(k).forEach(s=>{if(hasLoc(s))m.set(s.id,++n)});return m}
+/* 이동 구간 주유소·마트 선택지: data/supplies.json(시트 동기화와 따로). 날짜 + 항목 이름 일부로 이동 항목을 찾고, 못 찾으면 그날 마지막 이동 항목(또는 숙소)에 붙여요 */
+const SUPK={fuel:['⛽','주유'],mart:['🛒','마트']};
+function supMap(){
+ const out=new Map();const j=S.sup;if(!j||!Array.isArray(j.legs)||!j.places)return out;
+ j.legs.forEach(l=>{const list=stopsOf(l.day);if(!list.length)return;
+  let hit=null;
+  for(const term of (l.match||[])){const ws=[].concat(term);const c=list.filter(s=>ws.every(w=>String(s.name||'').includes(w)));if(c.length){hit=c.find(s=>!hasLoc(s))||c[0];break}}
+  if(!hit&&l.fallback==='stay')hit=list.filter(s=>s.kind==='stay').pop()||null;
+  if(!hit)hit=list.filter(s=>!hasLoc(s)&&s.kind!=='stay').pop()||list.filter(s=>s.kind==='stay').pop()||list[list.length-1];
+  const arr=out.get(hit.id)||[];
+  (l.items||[]).forEach(it=>{const p=j.places[it.p];if(p&&typeof p.lat==='number'&&!arr.some(x=>x.key===it.p))arr.push({key:it.p,p,memo:it.memo||''})});
+  if(arr.length)out.set(hit.id,arr)});
+ return out;
+}
+const gmSup=p=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(p.og||p.ko)+(p.pid?'&query_place_id='+encodeURIComponent(p.pid):'');
+function supHint(id,items){const n={fuel:0,mart:0};items.forEach(x=>{if(n[x.p.kind]!=null)n[x.p.kind]++});const open=S.supOpen.has(id);
+ return `<button class="suphint" type="button" data-sup="${esc(id)}" aria-expanded="${open}">${['fuel','mart'].filter(k=>n[k]).map(k=>`<span>${SUPK[k][0]} ${SUPK[k][1]} ${n[k]}</span>`).join('')}<em>${open?'선택지 접기':'선택지 보기'}</em></button>`}
+function supStrip(items){
+ return `<div class="sups" role="list">${items.map(x=>{const p=x.p,k=SUPK[p.kind]||['📍',''];return `<div class="sup ${esc(p.kind)}${S.supSel===x.key?' on':''}" role="listitem" data-sp="${esc(x.key)}"><div class="st">
+  <span class="sk">${k[0]} ${k[1]}</span><b>${esc(p.ko)}</b>${p.og?`<span class="og" lang="is">${esc(p.og)}</span>`:''}
+  ${p.hours?`<span class="sh">${esc(p.hours)}</span>`:''}${x.memo?`<span class="sm">${esc(x.memo)}</span>`:''}</div>
+  <a class="supgm" href="${esc(gmSup(p))}" target="_blank" rel="noopener">구글맵</a></div>`}).join('')}</div>
+  <p class="supnote">가기로 정한 곳이 아니라 고를 수 있는 후보예요. 영업시간은 ${esc(S.sup.checked==='2026-12'?'2026년 12월':S.sup.checked||'')} 검색 기준이라 여름엔 다를 수 있어요.</p>`}
 
 /* ---------- render ---------- */
 function renderChips(){
@@ -543,7 +587,7 @@ function renderDays(){
  if(S.sel==='cost'){$('#days').innerHTML=renderCost();return}
  const ks=dayKeys();
  if(!ks.length){$('#days').innerHTML=`<div class="empty">${S.loadedD?'아직 일정이 없어요':'일정을 불러오는 중이에요'}</div>`;return}
- const show=S.sel==='all'?ks:ks.filter(k=>k===S.sel);
+ const show=S.sel==='all'?ks:ks.filter(k=>k===S.sel);const sm=supMap();
  $('#days').innerHTML=show.map(k=>{
   const d=S.days.get(k),c=color(k),nums=numbering(k),url=gmDir(k);
   const meta=[d.drive&&`운전 <b>${esc(d.drive)}</b>`,d.stay&&(()=>{const p=placeInfo(d.stay);return `숙박 <b>${esc(p.t)}</b>${p.og?` <span class="og" lang="is">${esc(p.og)}</span>`:''}`})()].filter(Boolean).join(' · ');
@@ -551,7 +595,7 @@ function renderDays(){
   <header><h2>${esc(d.label)}<small>${esc(d.title||'')}</small></h2>${url?`<a class="gm" href="${url}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>구글맵 경로</a>`:''}
   ${meta?`<p class="meta">${meta}</p>`:''}</header>
   ${d.note?`<p class="note">${esc(d.note)}</p>`:''}
-  <ol class="stops" data-day="${esc(k)}">${stopsOf(k).map(s=>row(s,nums)).join('')}</ol>
+  <ol class="stops" data-day="${esc(k)}">${stopsOf(k).map(s=>row(s,nums,sm)).join('')}</ol>
   ${S.ro?'':`<button class="add" type="button" data-add="${esc(k)}">+ 장소 추가</button>`}
   ${S.sel===k?dayCost(k):''}
   </article>`}).join('');
@@ -564,15 +608,17 @@ function renderDays(){
     moveTo(id,to,ids[i-1],ids[i+1])}}));
  });
 }
-function row(s,nums){
+function row(s,nums,sm){
  const n=nums.get(s.id);const stay=s.kind==='stay';const pi=placeInfo(s.name,s.tag),nt=cleanNote(s.note),tm=[s.time,s.dur].filter(Boolean).join(' · ');
- return `<li class="stop${S.stop===s.id?' on':''}" data-id="${esc(s.id)}">
+ const sup=sm&&sm.get(s.id),mv=sup&&!hasLoc(s)&&!stay;
+ return `<li class="stop${S.stop===s.id?' on':''}${sup?' hassup':''}" data-id="${esc(s.id)}">
  <span class="grip" role="button" aria-label="끌어서 순서 바꾸기"${S.ro?' hidden':''}>⋮⋮</span>
- <button class="body" type="button" data-open="${esc(s.id)}"${S.ro?' style="padding-left:12px"':''}>
+ <div class="sw">
+ <button class="body" type="button" ${mv?`data-sup="${esc(s.id)}" aria-expanded="${S.supOpen.has(s.id)}"`:`data-open="${esc(s.id)}"`}${S.ro?' style="padding-left:12px"':''}>
   <span class="num${n?'':' off'}${stay?' stay':''}">${n?(stay?'숙':n):'·'}</span>
   <span class="txt"><span class="l1"><b>${esc(pi.t||'이름 없음')}</b>${tm?`<span class="t">${esc(tm)}</span>`:''}${s.tag&&TAG[s.tag]?`<span class="tag ${esc(s.tag)}">${TAG[s.tag]}</span>`:''}</span>${pi.og?`<span class="og" lang="is">${esc(pi.og)}</span>`:''}${nt?`<span class="nt">${esc(nt)}</span>`:''}</span>
   ${imgOk(s)?`<img class="th" src="${esc(s.img)}" alt="" loading="lazy" decoding="async">`:''}
- </button></li>`;
+ </button>${sup?supHint(s.id,sup)+(S.supOpen.has(s.id)?supStrip(sup):''):''}</div></li>`;
 }
 function pinIcon(c,label,cls){return L.divIcon({className:'',html:`<div class="pin ${cls}" style="--c:${c}"><span>${esc(label)}</span></div>`,iconSize:[28,28],iconAnchor:cls.includes('stay')?[14,14]:[14,34]})}
 function drawMap(fit){
@@ -595,8 +641,25 @@ function drawMap(fit){
    m.bindTooltip(placeInfo(s.name,s.tag).t,{className:'lbl',direction:'top',offset:[0,stay?-12:-32]});m.on('click',()=>openStop(s.id,true));m.addTo(pinLayer);bounds.push([s.lat,s.lng])});
  }
  if(fit&&bounds.length){map.fitBounds(bounds,{padding:[30,30],maxZoom:11})}
- drawArrows();
+ drawArrows();drawSups();
 }
+/* 주유소·마트 선택지: 고른 날짜의 것과 펼친 이동 항목의 것만, 장소 핀보다 작게 */
+function drawSups(){
+ if(!supLayer)return;supLayer.clearLayers();if(!S.sup)return;
+ const sm=supMap(),seen=new Set();
+ sm.forEach((items,id)=>{const s=S.stops.get(id);if(!s)return;
+  const vis=S.sel===s.day||(S.sel==='all'&&S.supOpen.has(id));if(!vis)return;
+  items.forEach(x=>{if(seen.has(x.key))return;seen.add(x.key);const p=x.p,on=S.supSel===x.key,k=SUPK[p.kind]||['📍',''];
+   const m=L.marker([p.lat,p.lng],{icon:L.divIcon({className:'',html:`<div class="sphit"><div class="sp ${esc(p.kind)}${on?' on':''}" style="--c:${color(s.day)}">${k[0]}</div></div>`,iconSize:[24,24],iconAnchor:[12,12]}),zIndexOffset:on?2000:-1000});
+   m.bindTooltip(`${k[0]} ${p.ko}`,{className:'lbl',direction:'top',offset:[0,-8]});m.on('click',()=>supFromMap(x.key,id));m.addTo(supLayer)})});
+}
+function supFromMap(key,id){S.supSel=key;S.supOpen.add(id);renderDays();drawSups();
+ const li=document.querySelector(`.stop[data-id="${CSS.escape(id)}"]`);const c=li&&li.querySelector(`.sup[data-sp="${CSS.escape(key)}"]`);
+ if(c){const box=c.parentElement;box.scrollTo({left:Math.max(0,c.offsetLeft-box.offsetLeft-12),behavior:'smooth'});li.scrollIntoView({block:'nearest'})}}
+function selectSup(key){S.supSel=S.supSel===key?null:key;
+ document.querySelectorAll('.sup[data-sp]').forEach(el=>el.classList.toggle('on',el.dataset.sp===S.supSel));drawSups();
+ const p=S.supSel&&S.sup.places[S.supSel];if(p&&!document.body.classList.contains('mapsmall'))map.flyTo([p.lat,p.lng],Math.max(map.getZoom(),10),{duration:.5})}
+function toggleSup(id){if(S.supOpen.has(id))S.supOpen.delete(id);else S.supOpen.add(id);renderDays();drawSups()}
 /* 진행 방향 화살표: 선 가운데, 선 두께 안에 흰 몸통만. 화면 픽셀 기준 일정 간격.
    같은 길 왕복 구간은 이미 놓인 화살표와 겹치면 앞뒤로 엇갈려 놓아 두 방향이 다 보이게 */
 function drawArrows(){
@@ -658,6 +721,9 @@ $('#days').addEventListener('click',e=>{
  const ca=e.target.closest('[data-cadd]');if(ca){openCost(null,ca.dataset.cadd||null);return}
  const ce=e.target.closest('[data-eid]');if(ce){openCost(ce.dataset.eid);return}
  if(e.target.closest('[data-clist]')){openList();return}
+ if(e.target.closest('.supgm'))return;
+ const sp=e.target.closest('[data-sp]');if(sp){selectSup(sp.dataset.sp);return}
+ const su=e.target.closest('[data-sup]');if(su){toggleSup(su.dataset.sup);return}
  const o=e.target.closest('[data-open]');if(o){openStop(o.dataset.open,false);return}
  const a=e.target.closest('[data-add]');if(a){addStop(a.dataset.add)}
 });
@@ -1069,6 +1135,8 @@ fetch('data/itinerary.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return
  if(!API)setSync('ok','일정 보기');
  renderAll(true);
 }).catch(()=>{setSync('err','일정을 못 불러옴');$('#days').innerHTML='<div class="empty">일정을 불러오지 못했어요. 잠시 뒤 새로고침해 주세요.</div>'});
+/* 주유소·마트 선택지(없어도 일정은 그대로) */
+fetch('data/supplies.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{S.sup=j;if(S.loadedD){renderDays();drawSups()}}).catch(()=>{});
 if(API){if(getPass()){setSync('','시트 불러오는 중');reloadSheet()}else showGate('')}
 function showUpd(at){const el=$('#upd'),d=new Date(at);if(!at||isNaN(d)){el.hidden=true;return}
  const P={};new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Seoul',month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(d).forEach(x=>P[x.type]=x.value);
