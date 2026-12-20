@@ -1,0 +1,6 @@
+{
+  "about": "구글맵 경로 링크에서 장소 검색어만 바꿔 넣는 값이에요. 시트 동기화(data/itinerary.json)와 따로라 동기화 때 지우거나 덮어쓰지 마세요. day=날짜, match=그날 장소 이름 낱말, q=구글맵에 넣을 검색어.",
+  "q": [
+    {"day": "0715", "match": "솔헤이마요쿨", "q": "Sólheimajökull Parking", "note": "Dec 20 대희 님 요청: 'Sólheimajökull Glacier'는 빙하 한가운데로 잡혀 경로가 안 나와서 빙하 투어 주차장으로"}
+  ]
+}
