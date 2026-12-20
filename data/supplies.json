@@ -337,6 +337,534 @@
    "rating": 4.5,
    "reviews": 25,
    "sum": "직원 친절, 세차 무료"
+  },
+  "orkan-reydarfjordur": {
+   "kind": "fuel",
+   "ko": "오르칸 레이다르피외르뒤르",
+   "og": "Orkan Reyðarfjörður",
+   "lat": 65.0345415,
+   "lng": -14.2278086,
+   "pid": "ChIJSwgealauzkgRHmmYaMnGQwk",
+   "hours": "셀프 24시간",
+   "rating": 4.6,
+   "reviews": 15,
+   "sum": "저가, 카드·휴대폰 결제 쉬움"
+  },
+  "olis-reydarfjordur": {
+   "kind": "fuel",
+   "ko": "올리스 레이다르피외르뒤르",
+   "og": "Olís Reyðarfjörður",
+   "lat": 65.0339732,
+   "lng": -14.231155,
+   "pid": "ChIJdRdBcFauzkgR89vwPs_RFcA",
+   "hours": "8:00~22:00",
+   "rating": 4.5,
+   "reviews": 102,
+   "sum": "매점·그릴, 간식 사기 좋음"
+  },
+  "ob-reydarfjordur": {
+   "kind": "fuel",
+   "ko": "ÓB 레이다르피외르뒤르",
+   "og": "ÓB Reyðarfjörður",
+   "lat": 65.0342107,
+   "lng": -14.2312404,
+   "pid": "ChIJR4v7sCOvzkgRApm033DL6eE",
+   "hours": "셀프 24시간",
+   "rating": 5.0,
+   "reviews": 1,
+   "sum": "저가 셀프, 리뷰 적음"
+  },
+  "orkan-faskrudsfjordur": {
+   "kind": "fuel",
+   "ko": "오르칸 파스크루드스피외르뒤르",
+   "og": "Orkan Fáskrúðsfjörður",
+   "lat": 64.9327609,
+   "lng": -14.0284097,
+   "pid": "ChIJnz36ppWzzkgRSU2goo6bdxs",
+   "hours": "셀프 24시간",
+   "rating": 4.4,
+   "reviews": 37,
+   "sum": "길가 작은 셀프, 붐비지 않음"
+  },
+  "n1-breiddalsvik": {
+   "kind": "fuel",
+   "ko": "N1 브레이드달스비크",
+   "og": "N1 Breiðdalsvík",
+   "lat": 64.7936567,
+   "lng": -14.0077997,
+   "pid": "ChIJIw5rFPPJzkgR0ZEvOuuJIVE",
+   "hours": "셀프",
+   "rating": 4.3,
+   "reviews": 44,
+   "sum": "작은 셀프 주유소"
+  },
+  "n1-djupivogur": {
+   "kind": "fuel",
+   "ko": "N1 듀피보구르",
+   "og": "N1 Djúpivogur",
+   "lat": 64.6561279,
+   "lng": -14.2862539,
+   "pid": "ChIJ3c5JfojDzkgRAPhlPGcELcE",
+   "hours": "셀프 24시간",
+   "rating": 4.3,
+   "reviews": 78,
+   "sum": "마을 입구, 붐비지 않음"
+  },
+  "kronan-reydarfjordur": {
+   "kind": "mart",
+   "ko": "크로난 레이다르피외르뒤르",
+   "og": "Krónan Reyðarfjörður",
+   "lat": 65.0320856,
+   "lng": -14.2197437,
+   "pid": "ChIJuVcRVleuzkgRG8XBvSqw-3M",
+   "hours": "평일 10:00~19:00, 주말 11:00~17:00",
+   "rating": 4.3,
+   "reviews": 156,
+   "sum": "크고 신선식품 많음, 가격 무난"
+  },
+  "kjorbudin-faskrudsfjordur": {
+   "kind": "mart",
+   "ko": "쿄르부딘 파스크루드스피외르뒤르",
+   "og": "Kjörbúðin Fáskrúðsfjörður",
+   "lat": 64.9299163,
+   "lng": -14.0113276,
+   "pid": "ChIJy4QUsZCzzkgRK9scSPSPMFA",
+   "hours": "평일 9:00~18:00, 토 10:00~17:00, 일 12:00~17:00",
+   "rating": 4.2,
+   "reviews": 69,
+   "sum": "기본 식료품에 채소 괜찮음"
+  },
+  "kjorbudin-djupivogur": {
+   "kind": "mart",
+   "ko": "쿄르부딘 듀피보구르",
+   "og": "Kjörbúðin Djúpivogur",
+   "lat": 64.6560197,
+   "lng": -14.2860867,
+   "pid": "ChIJYwmdfIjDzkgR6loZgNOOhwg",
+   "hours": "평일 9:00~18:00, 토 10:00~17:00, 일 12:00~17:00",
+   "rating": 3.9,
+   "reviews": 114,
+   "sum": "간식 많음, 수입품은 비싼 편"
+  },
+  "kaupfjelagid-breiddalsvik": {
+   "kind": "mart",
+   "ko": "카우프펠라기드 브레이드달스비크",
+   "og": "Kaupfjelagið Breiðdalsvík",
+   "lat": 64.7921006,
+   "lng": -14.0093951,
+   "pid": "ChIJZbNo1vLJzkgRJjr4k-jDe5w",
+   "hours": "월~목 10:00~17:00, 금·토 10:00~20:00",
+   "rating": 4.6,
+   "reviews": 52,
+   "sum": "옛 잡화점 겸 카페, 식료품 조금"
+  },
+  "netto-hofn": {
+   "kind": "mart",
+   "ko": "네토 회픈",
+   "og": "Nettó Höfn",
+   "lat": 64.252561,
+   "lng": -15.2127278,
+   "pid": "ChIJKd95R1esz0gRjUhbX_TZTWM",
+   "hours": "8:00~20:00",
+   "rating": 4.3,
+   "reviews": 1151,
+   "sum": "넓고 깨끗함, 빵집·채소 좋음"
+  },
+  "kronan-hofn": {
+   "kind": "mart",
+   "ko": "크로난 회픈",
+   "og": "Krónan Höfn",
+   "lat": 64.2635169,
+   "lng": -15.2001872,
+   "pid": "ChIJdd2cROWtz0gRaL0R-vdjGXc",
+   "hours": "8:00~21:00",
+   "rating": 4.5,
+   "reviews": 2,
+   "sum": "새로 연 곳이라 리뷰 적음"
+  },
+  "n1-hofn": {
+   "kind": "fuel",
+   "ko": "N1 회픈",
+   "og": "N1 Höfn",
+   "lat": 64.2589873,
+   "lng": -15.2062717,
+   "pid": "ChIJ71O4JPasz0gR-1URw4wHwVI",
+   "hours": "셀프 24시간, 매점 평일 7:00~22:00",
+   "rating": 4.2,
+   "reviews": 289,
+   "sum": "1번 도로 바로 옆, 매점 큼"
+  },
+  "olis-hofn": {
+   "kind": "fuel",
+   "ko": "올리스 회픈",
+   "og": "Olís Höfn",
+   "lat": 64.2555432,
+   "lng": -15.208912,
+   "pid": "ChIJz3PdSVisz0gRwhcJwqGvqQc",
+   "hours": "평일 8:00~21:00, 주말 9:00~21:00",
+   "rating": 4.1,
+   "reviews": 91,
+   "sum": "시내에서 기름 조금 싼 편"
+  },
+  "orkan-skaftafell": {
+   "kind": "fuel",
+   "ko": "오르칸 스카프타펠(프레이스네스)",
+   "og": "Orkan Skaftafell (Freysnes)",
+   "lat": 63.9904021,
+   "lng": -16.8958013,
+   "pid": "ChIJ8Qtpses20EgRu2TQOyqp_Fs",
+   "hours": "셀프 24시간",
+   "rating": 4.4,
+   "reviews": 151,
+   "sum": "회픈~클뢰이스튀르 사이 유일한 주유소"
+  },
+  "freysnes": {
+   "kind": "mart",
+   "ko": "프레이스네스 상점",
+   "og": "Freysnes",
+   "lat": 63.9906562,
+   "lng": -16.8969278,
+   "pid": "ChIJ3a1npes20EgRu3RJkdrd-vE",
+   "hours": "9:00~20:00",
+   "rating": 4.2,
+   "reviews": 192,
+   "sum": "작은 마트·기념품·카페, 이 구간 유일한 가게"
+  },
+  "n1-klaustur": {
+   "kind": "fuel",
+   "ko": "N1 클뢰이스튀르",
+   "og": "N1 Skaftárskáli (Kirkjubæjarklaustur)",
+   "lat": 63.7939181,
+   "lng": -18.0399265,
+   "pid": "ChIJsa1gY07l0EgR_vwLQj6q2vI",
+   "hours": "매점 9:00~20:00",
+   "rating": 4.2,
+   "reviews": 601,
+   "sum": "직원 친절, 화장실 깨끗"
+  },
+  "ob-klaustur": {
+   "kind": "fuel",
+   "ko": "ÓB 클뢰이스튀르",
+   "og": "ÓB Kirkjubæjarklaustur",
+   "lat": 63.7944131,
+   "lng": -18.038788,
+   "pid": "ChIJt1z1gE7l0EgR6fH8IkHCpBs",
+   "hours": "셀프 24시간",
+   "rating": 3.9,
+   "reviews": 121,
+   "sum": "저가 셀프, 해외 카드 안 되는 경우 후기"
+  },
+  "gvendarkjor": {
+   "kind": "mart",
+   "ko": "그벤다르쿄르",
+   "og": "Gvendarkjör (Kirkjubæjarklaustur)",
+   "lat": 63.7902311,
+   "lng": -18.047647,
+   "pid": "ChIJ5yX1M7nl0EgRcWOPF7XCBmo",
+   "hours": "평일 11:30~18:00, 토 11:00~15:00",
+   "rating": 4.4,
+   "reviews": 85,
+   "sum": "작지만 갖출 건 다 있음, 갓 구운 빵"
+  },
+  "kjarval-klaustur": {
+   "kind": "mart",
+   "ko": "캬르발 클뢰이스튀르",
+   "og": "Kjarval Klaustur",
+   "lat": 63.790236,
+   "lng": -18.0477933,
+   "pid": "ChIJizHAU0Xl0EgRxId00v1T4a4",
+   "hours": "평일 11:30~18:00, 토 10:00~14:00",
+   "rating": 4.1,
+   "reviews": 129,
+   "sum": "동네 마트"
+  },
+  "orkan-vik": {
+   "kind": "fuel",
+   "ko": "오르칸 비크",
+   "og": "Orkan Vík",
+   "lat": 63.417466,
+   "lng": -18.9936943,
+   "pid": "ChIJz_sGQg2h0UgRMmfZ7Rlv3_c",
+   "hours": "셀프 24시간",
+   "rating": 3.9,
+   "reviews": 146,
+   "sum": "저가, 결제 때 카드에 일시 보증금"
+  },
+  "n1-vik": {
+   "kind": "fuel",
+   "ko": "N1 비크",
+   "og": "N1 Vík",
+   "lat": 63.4177265,
+   "lng": -19.0014435,
+   "pid": "ChIJJzkwgkhK10gRPlZIq5E9tjw",
+   "hours": "8:00~21:30",
+   "rating": 4.0,
+   "reviews": 393,
+   "sum": "매점 커피 좋음, 직원 친절"
+  },
+  "kronan-vik": {
+   "kind": "mart",
+   "ko": "크로난 비크",
+   "og": "Krónan Vík",
+   "lat": 63.4174526,
+   "lng": -18.9990159,
+   "pid": "ChIJ8wgSnUhK10gRFkQ1YEeSJqo",
+   "hours": "9:00~21:00",
+   "rating": 4.4,
+   "reviews": 2176,
+   "sum": "남부에서 가장 큰 마트, 빵집·샐러드바"
+  },
+  "kronan-hvolsvollur": {
+   "kind": "mart",
+   "ko": "크로난 흐볼스뵈들뤼르",
+   "og": "Krónan Hvolsvöllur",
+   "lat": 63.7501264,
+   "lng": -20.2330441,
+   "pid": "ChIJN8qe15_j1kgRNkvPwt7CpPA",
+   "hours": "9:00~19:00",
+   "rating": 4.4,
+   "reviews": 717,
+   "sum": "1번 도로 바로 옆, 싸고 종류 많음"
+  },
+  "kjorbudin-hella": {
+   "kind": "mart",
+   "ko": "쿄르부딘 헬라",
+   "og": "Kjörbúðin Hella",
+   "lat": 63.8348314,
+   "lng": -20.4012693,
+   "pid": "ChIJ_QPzQDLl1kgRONaFMAXlyFY",
+   "hours": "평일 9:00~20:00, 토 9:00~18:00, 일 9:00~17:00",
+   "rating": 4.9,
+   "reviews": 8,
+   "sum": "작은 마트, 리뷰 적음"
+  },
+  "bonus-selfoss": {
+   "kind": "mart",
+   "ko": "보누스 셀포스",
+   "og": "Bónus Selfoss",
+   "lat": 63.9381675,
+   "lng": -20.9737758,
+   "pid": "ChIJza-M11xf1kgRlH5c0xlx4kM",
+   "hours": "9:00~21:00",
+   "rating": 4.4,
+   "reviews": 2313,
+   "sum": "가장 싼 편, 종류 많음"
+  },
+  "kronan-selfoss": {
+   "kind": "mart",
+   "ko": "크로난 셀포스",
+   "og": "Krónan Selfoss",
+   "lat": 63.9378298,
+   "lng": -21.0018048,
+   "pid": "ChIJlTBiFMxf1kgR_G6x_9NlXiA",
+   "hours": "8:00~21:00",
+   "rating": 4.4,
+   "reviews": 1268,
+   "sum": "크고 신선식품 좋음"
+  },
+  "netto-selfoss": {
+   "kind": "mart",
+   "ko": "네토 셀포스",
+   "og": "Nettó Selfoss",
+   "lat": 63.9326375,
+   "lng": -21.0162534,
+   "pid": "ChIJxbqKBgBf1kgRgclOX1ayguY",
+   "hours": "7:30~24:00",
+   "rating": 4.5,
+   "reviews": 41,
+   "sum": "늦게까지 엶"
+  },
+  "orkan-hvolsvollur": {
+   "kind": "fuel",
+   "ko": "오르칸 흐볼스뵈들뤼르",
+   "og": "Orkan Hvolsvöllur",
+   "lat": 63.7516488,
+   "lng": -20.2354576,
+   "pid": "ChIJXYJR83Xj1kgRJgPh59VXlTA",
+   "hours": "셀프 24시간",
+   "rating": 4.3,
+   "reviews": 183,
+   "sum": "저가, 주유기 많음"
+  },
+  "n1-hvolsvollur": {
+   "kind": "fuel",
+   "ko": "N1 흐볼스뵈들뤼르",
+   "og": "N1 Hvolsvöllur",
+   "lat": 63.749778,
+   "lng": -20.2336836,
+   "pid": "ChIJPU3_agDj1kgRtJXktk3Vp5I",
+   "hours": "셀프 24시간, 매점 8:00~21:00",
+   "rating": 4.2,
+   "reviews": 875,
+   "sum": "매점·식당 큼"
+  },
+  "orkan-hella": {
+   "kind": "fuel",
+   "ko": "오르칸 헬라",
+   "og": "Orkan Hella",
+   "lat": 63.8307094,
+   "lng": -20.3914834,
+   "pid": "ChIJV8hRww3l1kgRBiJu1_a1aRA",
+   "hours": "셀프 24시간",
+   "rating": 4.5,
+   "reviews": 20,
+   "sum": "저가 셀프"
+  },
+  "olis-hella": {
+   "kind": "fuel",
+   "ko": "올리스 헬라",
+   "og": "Olís Hella",
+   "lat": 63.8350443,
+   "lng": -20.401661,
+   "pid": "ChIJ0Y73D1Ll1kgRotb1-C8kF1M",
+   "hours": "평일 8:00~22:00, 주말 9:00~22:00",
+   "rating": 4.1,
+   "reviews": 172,
+   "sum": "매점·그릴"
+  },
+  "orkan-selfoss": {
+   "kind": "fuel",
+   "ko": "오르칸 셀포스",
+   "og": "Orkan Selfoss",
+   "lat": 63.9450075,
+   "lng": -21.0105574,
+   "pid": "ChIJtZkisdNf1kgR_c5yOAa0uDc",
+   "hours": "셀프 24시간",
+   "rating": 4.3,
+   "reviews": 96,
+   "sum": "이 지역에서 싼 편"
+  },
+  "ob-landvegamot": {
+   "kind": "fuel",
+   "ko": "ÓB 란드베가모트",
+   "og": "ÓB Landvegamót",
+   "lat": 63.8794398,
+   "lng": -20.5005078,
+   "pid": "ChIJ9TuxbjXw1kgRb6wTjelVutg",
+   "hours": "셀프 24시간",
+   "rating": 3.8,
+   "reviews": 263,
+   "sum": "26번 도로 입구, 화장실 유료"
+  },
+  "n1-arnes": {
+   "kind": "fuel",
+   "ko": "N1 아르네스",
+   "og": "N1 Árnes",
+   "lat": 64.0414081,
+   "lng": -20.2511566,
+   "pid": "ChIJY2MpY5Xq1kgRoBN4Nf3Twco",
+   "hours": "셀프 24시간",
+   "rating": 4.1,
+   "reviews": 95,
+   "sum": "작은 매점·카페"
+  },
+  "n1-fludir": {
+   "kind": "fuel",
+   "ko": "N1 플뤼디르",
+   "og": "N1 Flúðir",
+   "lat": 64.1315362,
+   "lng": -20.3217028,
+   "pid": "ChIJE9L4J-2V1kgR1xFfrAUMGAc",
+   "hours": "셀프 24시간",
+   "rating": 4.1,
+   "reviews": 38,
+   "sum": "하이포스→굴포스 길 위"
+  },
+  "bjarnabud": {
+   "kind": "mart",
+   "ko": "뱌르나부드 레이크홀트",
+   "og": "Bjarnabúð (Reykholt)",
+   "lat": 64.177149,
+   "lng": -20.4532457,
+   "pid": "ChIJczu02naX1kgRbnrYvZM8YUU",
+   "hours": "평일 9:00~18:00, 주말 11:00~18:00",
+   "rating": 4.2,
+   "reviews": 29,
+   "sum": "작은 가게 겸 주유소, 값 무난"
+  },
+  "krambudin-laugarvatn": {
+   "kind": "mart",
+   "ko": "크람부딘 라우가르바튼",
+   "og": "Krambúðin Laugarvatn",
+   "lat": 64.2167981,
+   "lng": -20.7341077,
+   "pid": "ChIJtzAenLKb1kgR7ssuG4oZyMo",
+   "hours": "평일 9:00~19:00, 주말 10:00~19:00",
+   "rating": 2.8,
+   "reviews": 28,
+   "sum": "가게 겸 주유소, 비싼 편"
+  },
+  "n1-geysir": {
+   "kind": "fuel",
+   "ko": "N1 게이시르",
+   "og": "N1 Geysir",
+   "lat": 64.3077799,
+   "lng": -20.302192,
+   "pid": "ChIJtSgxfwCj1kgReKPd7TyUhok",
+   "hours": "카드 셀프",
+   "rating": 2.4,
+   "reviews": 5,
+   "sum": "카드 넣어야 작동, 리뷰 적음"
+  },
+  "costco-gardabaer": {
+   "kind": "fuel",
+   "ko": "코스트코 가르다바이르 주유소",
+   "og": "Costco Garðabær",
+   "lat": 64.0754119,
+   "lng": -21.9151228,
+   "pid": "ChIJBaeICOgM1kgR_ATGYMrI1AY",
+   "hours": "평일 5:00~22:00, 토 5:00~21:30, 일 5:00~19:00",
+   "rating": 4.6,
+   "reviews": 206,
+   "sum": "아이슬란드에서 가장 싼 편, 회원카드 필요, 화장실 없음"
+  },
+  "orkan-hafnarfjordur": {
+   "kind": "fuel",
+   "ko": "오르칸 하프나르피외르뒤르",
+   "og": "Orkan Hafnarfjörður",
+   "lat": 64.0771481,
+   "lng": -21.9498744,
+   "pid": "ChIJsyWap_MM1kgRWl1LXj3lPzc",
+   "hours": "셀프 24시간",
+   "rating": 4.6,
+   "reviews": 26,
+   "sum": "저가 셀프"
+  },
+  "orkan-fitjar": {
+   "kind": "fuel",
+   "ko": "오르칸 피티아르",
+   "og": "Orkan Fitjar",
+   "lat": 63.9726333,
+   "lng": -22.5427545,
+   "pid": "ChIJU0m69mUC1kgRPexCqL9Ln1k",
+   "hours": "셀프 24시간",
+   "rating": 4.2,
+   "reviews": 511,
+   "sum": "공항 가는 길에서 싼 편, 매점·화장실"
+  },
+  "orkan-arnarvellir": {
+   "kind": "fuel",
+   "ko": "오르칸 아르나르뵈들뤼르",
+   "og": "Orkan Arnarvellir",
+   "lat": 63.9991821,
+   "lng": -22.632445,
+   "pid": "ChIJIezXhwP10UgR2j0DRP5oDhg",
+   "hours": "셀프 24시간",
+   "rating": 4.1,
+   "reviews": 85,
+   "sum": "렌터카 반납 구역 바로 옆"
+  },
+  "ob-adalgata": {
+   "kind": "fuel",
+   "ko": "ÓB 아달가타",
+   "og": "ÓB Aðalgata",
+   "lat": 63.9980821,
+   "lng": -22.5882358,
+   "pid": "ChIJD7gXteUD1kgR1_oM7cJQ5L8",
+   "hours": "셀프 24시간",
+   "rating": 3.4,
+   "reviews": 180,
+   "sum": "저가 셀프, 화장실 없음"
   }
  },
  "legs": [
@@ -546,6 +1074,319 @@
     },
     {
      "p": "n1-egilsstadir"
+    }
+   ]
+  },
+  {
+   "day": "0713",
+   "match": [
+    [
+     "해안도로"
+    ],
+    [
+     "동부 피오르드"
+    ]
+   ],
+   "items": [
+    {
+     "p": "orkan-egilsstadir",
+     "memo": "출발 직후, 7/12에 못 채웠으면"
+    },
+    {
+     "p": "orkan-reydarfjordur"
+    },
+    {
+     "p": "olis-reydarfjordur"
+    },
+    {
+     "p": "orkan-faskrudsfjordur"
+    },
+    {
+     "p": "n1-breiddalsvik"
+    },
+    {
+     "p": "n1-djupivogur"
+    },
+    {
+     "p": "ob-reydarfjordur"
+    },
+    {
+     "p": "bonus-egilsstadir",
+     "memo": "출발 직후, 10시에 엶"
+    },
+    {
+     "p": "kronan-reydarfjordur",
+     "memo": "평일 10시에 엶"
+    },
+    {
+     "p": "kjorbudin-faskrudsfjordur"
+    },
+    {
+     "p": "kjorbudin-djupivogur",
+     "memo": "18시에 닫음"
+    },
+    {
+     "p": "kaupfjelagid-breiddalsvik",
+     "memo": "화요일 17시에 닫음"
+    }
+   ]
+  },
+  {
+   "day": "0713",
+   "match": [
+    [
+     "Hofn"
+    ],
+    [
+     "회픈"
+    ]
+   ],
+   "fallback": "stay",
+   "items": [
+    {
+     "p": "n1-hofn",
+     "memo": "다음 날 약 130km 동안 주유소 없음, 여기서 가득"
+    },
+    {
+     "p": "olis-hofn"
+    },
+    {
+     "p": "netto-hofn",
+     "memo": "7/14 점심거리도 여기서"
+    },
+    {
+     "p": "kronan-hofn"
+    }
+   ]
+  },
+  {
+   "day": "0714",
+   "match": [
+    [
+     "요쿨살론",
+     "이동"
+    ],
+    [
+     "숙소 출발"
+    ]
+   ],
+   "items": [
+    {
+     "p": "n1-hofn",
+     "memo": "출발 전 가득, 다음 주유는 약 130km 뒤 프레이스네스"
+    },
+    {
+     "p": "olis-hofn",
+     "memo": "평일 8시에 엶"
+    }
+   ]
+  },
+  {
+   "day": "0714",
+   "match": [
+    [
+     "뮬라글류푸르",
+     "이동"
+    ],
+    [
+     "점심"
+    ]
+   ],
+   "items": [
+    {
+     "p": "orkan-skaftafell",
+     "memo": "뮬라글류푸르에서 서쪽 약 35km"
+    },
+    {
+     "p": "freysnes",
+     "memo": "같은 자리"
+    }
+   ]
+  },
+  {
+   "day": "0714",
+   "match": [
+    [
+     "Garage"
+    ],
+    [
+     "개러지"
+    ]
+   ],
+   "fallback": "stay",
+   "items": [
+    {
+     "p": "orkan-vik"
+    },
+    {
+     "p": "n1-klaustur"
+    },
+    {
+     "p": "ob-klaustur"
+    },
+    {
+     "p": "n1-vik"
+    },
+    {
+     "p": "kronan-vik",
+     "memo": "21시까지라 늦게 지나도 됨"
+    },
+    {
+     "p": "gvendarkjor",
+     "memo": "18시에 닫음"
+    },
+    {
+     "p": "kjarval-klaustur",
+     "memo": "18시에 닫음"
+    }
+   ]
+  },
+  {
+   "day": "0715",
+   "match": [
+    [
+     "장보기"
+    ],
+    [
+     "하이랜드 진입"
+    ]
+   ],
+   "items": [
+    {
+     "p": "orkan-hvolsvollur",
+     "memo": "다음 날 하이랜드 대비 가득"
+    },
+    {
+     "p": "orkan-hella"
+    },
+    {
+     "p": "olis-hella"
+    },
+    {
+     "p": "n1-hvolsvollur"
+    },
+    {
+     "p": "orkan-selfoss",
+     "memo": "셀포스로 돌아갈 때만"
+    },
+    {
+     "p": "kronan-hvolsvollur",
+     "memo": "19시에 닫음"
+    },
+    {
+     "p": "bonus-selfoss",
+     "memo": "숙소에서 서쪽으로 약 20km"
+    },
+    {
+     "p": "kronan-selfoss"
+    },
+    {
+     "p": "kjorbudin-hella"
+    },
+    {
+     "p": "netto-selfoss"
+    }
+   ]
+  },
+  {
+   "day": "0716",
+   "match": [
+    [
+     "F224"
+    ],
+    [
+     "하이랜드 출발"
+    ]
+   ],
+   "items": [
+    {
+     "p": "ob-landvegamot",
+     "memo": "26번 도로로 올라가는 길 위, 하이랜드엔 주유소 없음"
+    },
+    {
+     "p": "n1-arnes",
+     "memo": "32번 도로로 갈 때"
+    },
+    {
+     "p": "orkan-hella"
+    }
+   ]
+  },
+  {
+   "day": "0717",
+   "match": [
+    [
+     "골든서클"
+    ]
+   ],
+   "items": [
+    {
+     "p": "n1-fludir"
+    },
+    {
+     "p": "bjarnabud",
+     "memo": "작은 주유소 겸 가게, 토요일 11:00~18:00",
+     "as": "fuel"
+    },
+    {
+     "p": "krambudin-laugarvatn",
+     "as": "fuel"
+    },
+    {
+     "p": "n1-geysir"
+    },
+    {
+     "p": "bjarnabud",
+     "memo": "식료품·간식"
+    },
+    {
+     "p": "krambudin-laugarvatn",
+     "memo": "토요일 10:00~19:00"
+    }
+   ]
+  },
+  {
+   "day": "0717",
+   "match": [
+    [
+     "Ásbrú"
+    ],
+    [
+     "아우스브루"
+    ]
+   ],
+   "fallback": "stay",
+   "items": [
+    {
+     "p": "costco-gardabaer",
+     "memo": "반납 전날 가득 채우기 좋음, 토요일 21:30에 닫음"
+    },
+    {
+     "p": "orkan-hafnarfjordur"
+    },
+    {
+     "p": "orkan-fitjar",
+     "memo": "숙소 근처"
+    }
+   ]
+  },
+  {
+   "day": "0718",
+   "match": [
+    [
+     "반납"
+    ]
+   ],
+   "items": [
+    {
+     "p": "orkan-fitjar",
+     "memo": "블루라군에서 공항 가는 길"
+    },
+    {
+     "p": "orkan-arnarvellir"
+    },
+    {
+     "p": "ob-adalgata"
     }
    ]
   }
