@@ -1,7 +1,7 @@
 /* 홈 화면 앱용 서비스 워커.
    - 같은 주소의 정적 파일만 다뤄요. 시트(Apps Script)·폰트 등 다른 주소 요청과 POST는 건드리지 않아요.
    - 페이지와 일정(data/)은 네트워크 먼저, 안 되면 저장본. 나머지 정적 파일은 저장본을 바로 쓰고 뒤에서 새로 받아요. */
-const CACHE = 'ice-v1';
+const CACHE = 'ice-v2';
 const CORE = ['./', 'index.html', 'config.js', 'leaflet.js', 'leaflet.css', 'Sortable.min.js', 'geo.json', 'data/itinerary.json', 'data/supplies.json', 'manifest.webmanifest', 'icons/icon-192.png'];
 
 self.addEventListener('install', e => {
