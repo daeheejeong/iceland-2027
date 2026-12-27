@@ -283,7 +283,7 @@ path.casing{stroke:var(--casing)}
  #side{order:1;overflow:auto;border-right:1px solid var(--line)}
  #mapwrap{order:2;position:relative;height:auto;top:auto}
  body.mapsmall #mapwrap{height:auto;border:0}
- #chips{top:0}
+ #chips{top:0;flex:none}
  #sheet,#psheet,#csheet,#lsheet{left:auto;right:16px;bottom:16px;width:400px;border-radius:18px;transform:translateX(120%)}
  #sheet.on,#psheet.on,#csheet.on,#lsheet.on{transform:none}
  #scrim.on{display:none}
@@ -418,10 +418,13 @@ const $=s=>document.querySelector(s);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const API=String((window.ICE_CONFIG||{}).API_URL||'').trim();
 const S={exp:new Map(),cview:'all',lists:null,apiErr:false,lastLoad:0,loadedE:false,loadedP:false,prep:new Map(),pgrp:null,pedit:null,days:new Map(),stops:new Map(),sel:'all',stop:null,db:null,ro:true,dragging:false,pending:false,loadedD:false,loadedS:false,sup:null,supOpen:new Set(),supSel:null,mv:null,gq:null,rn:null};
-let map,geo=null,graph=null,routeLayer,arrowLayer,arrowLines=[],pinLayer,supLayer,sortables=[],undo=null,pickFor=null;
+let map,geo=null,graph=null,geoFail=false,routeLayer,arrowLayer,arrowLines=[],pinLayer,supLayer,sortables=[],undo=null,pickFor=null;
 
 /* ---------- map ---------- */
 map=L.map('map',{zoomControl:false,dragging:true,attributionControl:false,minZoom:5,maxZoom:13,zoomSnap:.25,maxBounds:[[62.6,-26.5],[67.4,-11.5]]}).setView([64.9,-18.6],6);
+/* PC(넓은 화면 + 마우스·트랙패드)에서만: 휠·트랙패드 핀치 줌을 단계 없이 손 움직임대로. 모바일 터치 핀치는 그대로 */
+if(window.matchMedia&&matchMedia('(min-width:900px) and (hover:hover) and (pointer:fine)').matches){map.options.zoomSnap=0;map.options.wheelDebounceTime=10;
+ map.scrollWheelZoom._performZoom=function(){const m=this._map,z=m.getZoom();m._stop();let d=this._delta/(4*m.options.wheelPxPerZoomLevel);d=4*Math.log(2/(1+Math.exp(-Math.abs(d))))/Math.LN2;const dz=m._limitZoom(z+(this._delta>0?d:-d))-z;this._delta=0;this._startTime=null;if(dz)m.setZoomAround(this._lastMousePos,z+dz,{animate:false})}}
 {const mw=$('#mapwrap'),fit=()=>document.documentElement.style.setProperty('--mh',mw.getBoundingClientRect().height+'px');fit();if(window.ResizeObserver)new ResizeObserver(fit).observe(mw);addEventListener('resize',fit);}
 /* 상태바 색 맞추기. 아이폰(iOS 26)은 화면 맨 위에 붙은 고정 요소의 배경색으로 상태바를 칠해요. 그래서 맨 위에 얇은 고정 띠(#sbar)를 두고,
    헤더가 보이면 헤더색, 지도가 위에 붙으면 지도(바다)색으로 바꿔요. 안드로이드는 theme-color로 같은 색을 줘요 */
@@ -443,7 +446,7 @@ fetch('geo.json').then(r=>r.json()).then(g=>{
  g.roads.forEach(r=>L.polyline(r.c,{className:'road',weight:r.s?1.2:1.6,dashArray:r.s?'4 4':null,interactive:false}).addTo(baseLayer));
  graph=buildGraph(g.roads);
  drawMap();
-}).catch(()=>toast('지도 바탕을 불러오지 못했어요'));
+}).catch(()=>{geoFail=true;toast('지도 바탕을 불러오지 못했어요');drawMap()});
 
 /* ---------- routing on the bundled road graph ---------- */
 const R2=Math.PI/180;
@@ -488,7 +491,7 @@ function route(P,Q){
    }
   }
  }
- rcache.set(key,out);return out;
+ if(graph)rcache.set(key,out);return out;
 }
 
 /* ---------- data helpers ---------- */
@@ -656,7 +659,8 @@ function drawMap(fit){
  const sel=(S.sel==='prep'||S.sel==='cost')?'all':S.sel;
  const ks=dayKeys();const show=sel==='all'?ks:[sel];const bounds=[];
  show.forEach(k=>{const c=color(k),r=dayRoute(k);
-  if(r.line.length>1){arrowLines.push({line:r.line,c});L.polyline(r.line,{className:'casing',weight:sel==='all'?7.5:10,interactive:false}).addTo(routeLayer);L.polyline(r.line,{color:c,weight:sel==='all'?5:7,opacity:.95,interactive:false,lineJoin:'round'}).addTo(routeLayer);r.line.forEach(p=>bounds.push(p))}
+  if(r.line.length>1&&!graph&&!geoFail)r.line.forEach(p=>bounds.push(p));
+  else if(r.line.length>1){arrowLines.push({line:r.line,c});L.polyline(r.line,{className:'casing',weight:sel==='all'?7.5:10,interactive:false}).addTo(routeLayer);L.polyline(r.line,{color:c,weight:sel==='all'?5:7,opacity:.95,interactive:false,lineJoin:'round'}).addTo(routeLayer);r.line.forEach(p=>bounds.push(p))}
  });
  if(sel==='all'){
   ks.forEach(k=>{const c=color(k),d=S.days.get(k);stopsOf(k).filter(hasLoc).forEach(s=>{
@@ -678,7 +682,7 @@ function drawMap(fit){
 function drawRoadExtras(k){const c=color(k),j=S.rn||{};
  if(graph){const r=dayRoute(k),key=p=>graph.ids.get(p[0].toFixed(4)+','+p[1].toFixed(4));let run=[];const flush=()=>{if(run.length>1)L.polyline(run,{color:'#fff',weight:2.2,opacity:.95,dashArray:'3 6',interactive:false}).addTo(routeLayer);run=[]};
   for(let i=1;i<r.line.length;i++){const a=key(r.line[i-1]),b=key(r.line[i]);if(a!=null&&b!=null&&graph.unp.has(Math.min(a,b)+'_'+Math.max(a,b))){if(!run.length)run.push(r.line[i-1]);run.push(r.line[i])}else flush()}flush()}
- (j.altlines||[]).filter(a=>a.day===k&&Array.isArray(a.pts)&&a.pts.length>1).forEach(a=>{let line=[];for(let i=1;i<a.pts.length;i++){const rr=route(a.pts[i-1],a.pts[i]);line=line.concat(i===1?rr.line:rr.line.slice(1))}
+ (graph||geoFail?(j.altlines||[]):[]).filter(a=>a.day===k&&Array.isArray(a.pts)&&a.pts.length>1).forEach(a=>{let line=[];for(let i=1;i<a.pts.length;i++){const rr=route(a.pts[i-1],a.pts[i]);line=line.concat(i===1?rr.line:rr.line.slice(1))}
   L.polyline(line,{color:c,weight:3,opacity:.45,dashArray:'2 7',lineCap:'round',interactive:false}).addTo(routeLayer)});
  (j.marks||[]).filter(m=>m.day===k&&typeof m.lat==='number').forEach(m=>L.marker([m.lat,m.lng],{interactive:false,keyboard:false,icon:L.divIcon({className:'',iconSize:[0,0],html:`<span class="rmk">${esc(m.t)}</span>`})}).addTo(pinLayer))}
 /* 주유소·마트 선택지: 고른 날짜의 것과 펼친 이동 항목의 것만, 장소 핀보다 작게 */
