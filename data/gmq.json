@@ -1,6 +1,83 @@
 {
   "about": "구글맵 경로 링크에서 장소 검색어만 바꿔 넣는 값이에요. 시트 동기화(data/itinerary.json)와 따로라 동기화 때 지우거나 덮어쓰지 마세요. day=날짜, match=그날 장소 이름 낱말, q=구글맵에 넣을 검색어.",
   "q": [
-    {"day": "0715", "match": "솔헤이마요쿨", "q": "Sólheimajökull Parking", "note": "Dec 20 대희 님 요청: 'Sólheimajökull Glacier'는 빙하 한가운데로 잡혀 경로가 안 나와서 빙하 투어 주차장으로"}
+    {
+      "day": "0715",
+      "match": "솔헤이마요쿨",
+      "q": "Sólheimajökull Parking",
+      "note": "Dec 20 대희 님 요청: 'Sólheimajökull Glacier'는 빙하 한가운데로 잡혀 경로가 안 나와서 빙하 투어 주차장으로"
+    },
+    {
+      "day": "0711",
+      "match": "Stöng",
+      "q": "Guesthouse Stöng, Stöng, 660 Mývatn, Iceland",
+      "note": "Dec 27: 숙소 이름만으로는 한국에서 열면 구글맵이 못 찾는 경우가 있어(7/17 대희 님 화면) 이름+주소+Iceland로"
+    },
+    {
+      "day": "0712",
+      "match": "Stöng",
+      "q": "Guesthouse Stöng, Stöng, 660 Mývatn, Iceland",
+      "note": "Dec 27: 숙소 이름만으로는 한국에서 열면 구글맵이 못 찾는 경우가 있어(7/17 대희 님 화면) 이름+주소+Iceland로"
+    },
+    {
+      "day": "0712",
+      "match": "Eidavellir",
+      "q": "Eidavellir Apartments and Rooms, Eiðar 8, 701 Eiðar, Iceland",
+      "note": "Dec 27: 숙소 이름만으로는 한국에서 열면 구글맵이 못 찾는 경우가 있어(7/17 대희 님 화면) 이름+주소+Iceland로"
+    },
+    {
+      "day": "0713",
+      "match": "Eidavellir",
+      "q": "Eidavellir Apartments and Rooms, Eiðar 8, 701 Eiðar, Iceland",
+      "note": "Dec 27: 숙소 이름만으로는 한국에서 열면 구글맵이 못 찾는 경우가 있어(7/17 대희 님 화면) 이름+주소+Iceland로"
+    },
+    {
+      "day": "0713",
+      "match": "Hofn Hostel",
+      "q": "Höfn HI Hostel, Hvannabraut 3, 780 Höfn, Iceland",
+      "note": "Dec 27: 숙소 이름만으로는 한국에서 열면 구글맵이 못 찾는 경우가 있어(7/17 대희 님 화면) 이름+주소+Iceland로"
+    },
+    {
+      "day": "0714",
+      "match": "Hofn Hostel",
+      "q": "Höfn HI Hostel, Hvannabraut 3, 780 Höfn, Iceland",
+      "note": "Dec 27: 숙소 이름만으로는 한국에서 열면 구글맵이 못 찾는 경우가 있어(7/17 대희 님 화면) 이름+주소+Iceland로"
+    },
+    {
+      "day": "0714",
+      "match": "The Garage",
+      "q": "The Garage - Studio apartments, Varmahlíð, Iceland",
+      "note": "Dec 27: 숙소 이름만으로는 한국에서 열면 구글맵이 못 찾는 경우가 있어(7/17 대희 님 화면) 이름+주소+Iceland로"
+    },
+    {
+      "day": "0715",
+      "match": "The Garage",
+      "q": "The Garage - Studio apartments, Varmahlíð, Iceland",
+      "note": "Dec 27: 숙소 이름만으로는 한국에서 열면 구글맵이 못 찾는 경우가 있어(7/17 대희 님 화면) 이름+주소+Iceland로"
+    },
+    {
+      "day": "0715",
+      "match": "South Central",
+      "q": "South Central Country-Apartment, 804 Selfoss, Iceland",
+      "note": "Dec 27: 숙소 이름만으로는 한국에서 열면 구글맵이 못 찾는 경우가 있어(7/17 대희 님 화면) 이름+주소+Iceland로"
+    },
+    {
+      "day": "0716",
+      "match": "South Central",
+      "q": "South Central Country-Apartment, 804 Selfoss, Iceland",
+      "note": "Dec 27: 숙소 이름만으로는 한국에서 열면 구글맵이 못 찾는 경우가 있어(7/17 대희 님 화면) 이름+주소+Iceland로"
+    },
+    {
+      "day": "0717",
+      "match": "South Central",
+      "q": "South Central Country-Apartment, 804 Selfoss, Iceland",
+      "note": "Dec 27: 숙소 이름만으로는 한국에서 열면 구글맵이 못 찾는 경우가 있어(7/17 대희 님 화면) 이름+주소+Iceland로"
+    },
+    {
+      "day": "0711",
+      "match": "고다포스",
+      "q": "Goðafoss Waterfall, Iceland",
+      "note": "Dec 27: 'Goðafoss'만으로는 구글맵이 못 찾아 경로가 끊김"
+    }
   ]
 }

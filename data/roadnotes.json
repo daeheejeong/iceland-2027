@@ -4,9 +4,9 @@
   "legs": [
     {"day": "0710", "match": [["숙소", "이동"], ["Borðeyri", "이동"]], "line": "54번 동쪽→59번 · 약 145km, 2시간 10분 · 54번 일부 비포장"},
     {"day": "0711", "match": [["고다포스"]], "line": "아쿠레이리에서 약 35km · 바들라헤이디 유료 터널, 통과 후 24시간 안에 온라인 결제",
-     "alt": [{"label": "무료 고갯길로 보기 (빅우르스카르드, 약 15분 더)", "origin": "Akureyri, Iceland", "destination": "Goðafoss", "waypoints": ["Víkurskarð"]}]},
+     "alt": [{"label": "무료 고갯길로 보기 (빅우르스카르드, 약 15분 더)", "origin": "Akureyri, Iceland", "destination": "Goðafoss Waterfall, Iceland", "waypoints": ["Víkurskarð"]}]},
     {"day": "0713", "match": [["해안도로"], ["동부 피오르드"]], "line": "해안길(1번) · 듀피보구르까지 약 170km, 2시간 15분 · 전부 포장 · 외시 고개(939번)로 가면 40분쯤 빠르지만 비포장 산길",
-     "alt": [{"label": "해안길로 보기", "origin": "Eidavellir Apartments and Rooms", "destination": "Djúpivogur, Iceland", "waypoints": ["Fáskrúðsfjörður"]}]},
+     "alt": [{"label": "해안길로 보기", "origin": "Eidavellir Apartments and Rooms, Eiðar 8, 701 Eiðar, Iceland", "destination": "Djúpivogur, Iceland", "waypoints": ["Fáskrúðsfjörður"]}]},
     {"day": "0714", "match": [["요쿨살론", "이동"], ["숙소 출발"]], "line": "약 80km, 1시간 · 회픈 다음 주유소는 약 130km 뒤 프레이스네스"},
     {"day": "0716", "match": [["F224"], ["F208", "진입"]], "line": "비포장 F도로 · 도강 금지 · 하이랜드 안엔 주유소 없음 · 도로 개방은 출발 전 확인"},
     {"day": "0717", "match": [["하이포스"]], "line": "마지막 약 7km 비포장(332번)이라 천천히"}
