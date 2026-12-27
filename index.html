@@ -280,7 +280,7 @@ path.casing{stroke:var(--casing)}
 @media(min-width:900px){
  body{display:flex;flex-direction:column;height:100vh}
  .app{flex:1;min-height:0;display:grid;grid-template-columns:420px minmax(0,1fr)}
- #side{order:1;overflow:auto;border-right:1px solid var(--line)}
+ #side{order:1;overflow:auto;border-right:1px solid var(--line);overscroll-behavior-x:none}
  #mapwrap{order:2;position:relative;height:auto;top:auto}
  body.mapsmall #mapwrap{height:auto;border:0}
  #chips{top:0;flex:none}
@@ -424,7 +424,15 @@ let map,geo=null,graph=null,geoFail=false,routeLayer,arrowLayer,arrowLines=[],pi
 map=L.map('map',{zoomControl:false,dragging:true,attributionControl:false,minZoom:5,maxZoom:13,zoomSnap:.25,maxBounds:[[62.6,-26.5],[67.4,-11.5]]}).setView([64.9,-18.6],6);
 /* PC(넓은 화면 + 마우스·트랙패드)에서만: 휠·트랙패드 핀치 줌을 단계 없이 손 움직임대로. 모바일 터치 핀치는 그대로 */
 if(window.matchMedia&&matchMedia('(min-width:900px) and (hover:hover) and (pointer:fine)').matches){map.options.zoomSnap=0;map.options.wheelDebounceTime=10;
- map.scrollWheelZoom._performZoom=function(){const m=this._map,z=m.getZoom();m._stop();let d=this._delta/(4*m.options.wheelPxPerZoomLevel);d=4*Math.log(2/(1+Math.exp(-Math.abs(d))))/Math.LN2;const dz=m._limitZoom(z+(this._delta>0?d:-d))-z;this._delta=0;this._startTime=null;if(dz)m.setZoomAround(this._lastMousePos,z+dz,{animate:false})}}
+ map.scrollWheelZoom._performZoom=function(){const m=this._map,z=m.getZoom();m._stop();let d=this._delta/(4*m.options.wheelPxPerZoomLevel);d=4*Math.log(2/(1+Math.exp(-Math.abs(d))))/Math.LN2;const dz=m._limitZoom(z+(this._delta>0?d:-d))-z;this._delta=0;this._startTime=null;if(dz)m.setZoomAround(this._lastMousePos,z+dz,{animate:false})};
+ /* 트랙패드 핀치(크롬·엣지·파이어폭스는 ctrl+휠, 사파리는 gesture 이벤트)는 손가락 움직임에 바로, 감도는 PINCH(픽셀/1단) */
+ const PINCH=30,sw=map.scrollWheelZoom,wheel=sw._onWheelScroll,mc=document.getElementById('map');let pz=0,pp=null,raf=0,g0=null;
+ const pinchTo=(pt,z)=>{z=map._limitZoom(z);if(Math.abs(z-map.getZoom())>1e-4)map.setZoomAround(pt,z,{animate:false})};
+ sw.disable();sw._onWheelScroll=function(e){if(!e.ctrlKey)return wheel.call(this,e);L.DomEvent.stop(e);pz-=e.deltaY*(e.deltaMode===1?16:1);pp=map.mouseEventToContainerPoint(e);
+  if(!raf)raf=requestAnimationFrame(()=>{raf=0;const d=pz;pz=0;pinchTo(pp,map.getZoom()+d/PINCH)})};sw.enable();
+ mc.addEventListener('gesturestart',e=>{e.preventDefault();g0={z:map.getZoom(),pt:map.mouseEventToContainerPoint(e)}});
+ mc.addEventListener('gesturechange',e=>{e.preventDefault();if(g0)pinchTo(g0.pt,g0.z+Math.log2(e.scale)*2)});
+ mc.addEventListener('gestureend',e=>{e.preventDefault();g0=null});}
 {const mw=$('#mapwrap'),fit=()=>document.documentElement.style.setProperty('--mh',mw.getBoundingClientRect().height+'px');fit();if(window.ResizeObserver)new ResizeObserver(fit).observe(mw);addEventListener('resize',fit);}
 /* 상태바 색 맞추기. 아이폰(iOS 26)은 화면 맨 위에 붙은 고정 요소의 배경색으로 상태바를 칠해요. 그래서 맨 위에 얇은 고정 띠(#sbar)를 두고,
    헤더가 보이면 헤더색, 지도가 위에 붙으면 지도(바다)색으로 바꿔요. 안드로이드는 theme-color로 같은 색을 줘요 */
@@ -756,6 +764,16 @@ function swipeHint(){if(swipeHint.done||wide())return;try{if(localStorage.getIte
   if(k){selectDay(k,dir);try{localStorage.setItem('ice-swiped','1')}catch(_){}}};
  el.addEventListener('touchend',end);el.addEventListener('touchcancel',()=>{if(mode==='h'){el.classList.remove('drag');el.style.transform='';el.style.opacity=''}mode=''});
  el.addEventListener('click',e=>{if(swiped){e.stopPropagation();e.preventDefault()}},true);
+})();
+/* PC 트랙패드 두 손가락 좌우 쓸기: 본문에서 가로 휠을 모아 한 번 쓸 때 한 칸만(관성으로 여러 칸 안 넘어가게). 순서·결과는 터치 스와이프와 같음. 지도·가로 스크롤 줄 위에선 안 함 */
+if(window.matchMedia&&matchMedia('(hover:hover) and (pointer:fine)').matches)(()=>{const el=$('#days');let acc=0,lock=false,quiet=0;
+ const order=()=>['prep','cost','all',...dayKeys()];
+ el.addEventListener('wheel',e=>{if(e.ctrlKey||Math.abs(e.deltaX)<=Math.abs(e.deltaY))return;
+  for(let n=e.target;n&&n!==el;n=n.parentElement){if(n.scrollWidth>n.clientWidth+2&&/auto|scroll/.test(getComputedStyle(n).overflowX))return}
+  e.preventDefault();clearTimeout(quiet);quiet=setTimeout(()=>{acc=0;lock=false},220);if(lock)return;
+  acc+=e.deltaX;if(Math.abs(acc)<60)return;lock=true;const dir=acc>0?1:-1;acc=0;
+  const ks=order(),i=ks.indexOf(S.sel),a=e.target.closest&&e.target.closest('.day');
+  const k=S.sel==='all'&&dir===1?(a?a.dataset.day:dayKeys()[0]):ks[i+dir];if(k)selectDay(k,dir)},{passive:false});
 })();
 $('#mapsize').addEventListener('click',e=>{const big=document.body.classList.toggle('mapbig');e.currentTarget.textContent=big?'지도 작게':'지도 크게';e.currentTarget.setAttribute('aria-pressed',big);setTimeout(()=>{map.invalidateSize();drawMap(true)},240)});
 $('#days').addEventListener('click',e=>{
